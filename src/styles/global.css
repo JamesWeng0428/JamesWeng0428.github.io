@@ -1,23 +1,47 @@
+@font-face {
+	font-family: 'Instrument Serif';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url(../assets/fonts/instrument-serif-normal.woff2) format('woff2');
+}
+@font-face {
+	font-family: 'Instrument Serif';
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url(../assets/fonts/instrument-serif-italic.woff2) format('woff2');
+}
+@font-face {
+	font-family: Inter;
+	font-style: normal;
+	font-weight: 400 650;
+	font-display: swap;
+	src: url(../assets/fonts/inter-normal.woff2) format('woff2');
+}
 /*
   Global styles for James Weng — editorial resume-forward design.
-  Replaces the existing src/styles/global.css.
 
   Design system:
   - Type: Instrument Serif (display) + Inter (body) + JetBrains Mono (meta)
-  - Palette: warm neutrals + muted accent, all oklch
+  - Palette: warm paper and ink with a burgundy accent
   - Tokens exposed via CSS vars so the Tweaks panel can update them at runtime
 */
 
 :root {
 	/* Palette — "paper" (default) */
-	--bg: oklch(97.5% 0.006 80);
+	--bg: #f8f7f3;
 	--bg-raised: oklch(99% 0.004 80);
-	--ink: oklch(20% 0.012 80);
+	--ink: #211f1c;
 	--ink-soft: oklch(36% 0.012 80);
-	--ink-mute: oklch(54% 0.01 80); /* 4.7:1 on --bg — WCAG AA for the small mono meta text */
-	--rule: oklch(88% 0.008 80);
+	--ink-mute: #555950;
+	--rule: #d5d5cb;
 	--rule-soft: oklch(93% 0.006 80);
-	--accent: oklch(38% 0.13 25);
+	--accent: #7b2635;
+	--visual: #f0eae3;
+	--graph-bg: #e2ebe6;
+	--graph-ink: #255749;
+	--soft-bar: #b7a7a6;
 	--accent-soft: oklch(38% 0.13 25 / 0.1);
 
 	/* CJK tails. The Latin faces above carry no Han glyphs, so these only ever
@@ -46,6 +70,8 @@
 
 	--col: 720px;
 	--col-wide: 1080px;
+	--cover-width: 1280px;
+	--cover-gutter: clamp(20px, 5.2vw, 82px);
 	--pad-y: 5rem;
 	--gap: 1.25rem;
 
@@ -63,14 +89,18 @@
 
 [data-palette='ink'],
 [data-theme='dark'] {
-	--bg: oklch(15% 0.012 265);
+	--bg: #191b19;
 	--bg-raised: oklch(18% 0.014 265);
-	--ink: oklch(96% 0.006 265);
+	--ink: #f2f0e7;
 	--ink-soft: oklch(78% 0.01 265);
-	--ink-mute: oklch(58% 0.012 265);
-	--rule: oklch(28% 0.014 265);
+	--ink-mute: #bac0b5;
+	--rule: #42473d;
 	--rule-soft: oklch(22% 0.012 265);
-	--accent: oklch(72% 0.13 35);
+	--accent: #f4acb7;
+	--visual: #36302d;
+	--graph-bg: #273c34;
+	--graph-ink: #b7e5c8;
+	--soft-bar: #817476;
 	--accent-soft: oklch(72% 0.13 35 / 0.14);
 }
 
@@ -104,6 +134,11 @@
 }
 html {
 	scroll-behavior: smooth;
+	scroll-padding-top: 76px;
+}
+/* Restore the reading position inside the page swap, before the new view is shown. */
+html[data-astro-transition] {
+	scroll-behavior: auto;
 }
 
 body {
@@ -174,11 +209,11 @@ video:focus-visible,
 	padding: 0 1.5rem;
 }
 
-section {
+section:where(:not(.portfolio *)) {
 	padding: var(--pad-y) 0;
 	border-top: 1px solid var(--rule);
 }
-section:first-of-type {
+section:where(:not(.portfolio *)):first-of-type {
 	border-top: none;
 }
 
@@ -227,25 +262,16 @@ h3 {
      and the browser synthesises one by skewing the outlines, which distorts
      every stroke. Accent colour carries the emphasis on its own.
    - CJK also reads better with more leading than Latin at the same size. */
-:lang(zh) .hero-display,
 :lang(zh) .section-head h2,
 :lang(zh) .contact-headline,
 :lang(zh) .page-header h1 {
 	letter-spacing: 0;
 	line-height: 1.28;
 }
-/* A Han glyph fills its em box; Latin letters use maybe two thirds of theirs.
-   Matched on font-size the Chinese hero reads far heavier and blows past the
-   authored line break, so it takes its own step down the scale. */
-:lang(zh) .hero-display {
-	font-size: clamp(2.5rem, 5.5vw, 4.25rem);
-}
-:lang(zh) .hero-display em,
 :lang(zh) .section-head h2 em,
 :lang(zh) .contact-headline em {
 	font-style: normal;
 }
-:lang(zh) .hero-lede,
 :lang(zh) .about-body,
 :lang(zh) .hobby-desc,
 :lang(zh) .exp-detail,
@@ -259,192 +285,6 @@ h3 {
 	font-size: 3.2em;
 	line-height: 1;
 	padding: 0.02em 0.14em 0 0;
-}
-
-/* Nav */
-.nav {
-	position: sticky;
-	top: 0;
-	z-index: 50;
-	backdrop-filter: saturate(180%) blur(12px);
-	-webkit-backdrop-filter: saturate(180%) blur(12px);
-	background: color-mix(in oklch, var(--bg) 85%, transparent);
-	border-bottom: 1px solid var(--rule-soft);
-}
-.nav-inner {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0.9rem 1.5rem;
-	max-width: var(--col-wide);
-	margin: 0 auto;
-}
-.nav-brand {
-	display: flex;
-	align-items: baseline;
-	gap: 0.6rem;
-	font-family: var(--font-display);
-	font-size: 1.2rem;
-	font-style: italic;
-	white-space: nowrap;
-	flex-shrink: 0;
-}
-.nav-brand .dot {
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background: var(--accent);
-	display: inline-block;
-}
-.nav-links {
-	display: flex;
-	gap: 1.75rem;
-	font-size: var(--text-sm);
-	color: var(--ink-soft);
-}
-.nav-links a {
-	position: relative;
-	padding: 0.25rem 0;
-	transition: color 0.2s;
-}
-.nav-links a:hover {
-	color: var(--ink);
-}
-.nav-links a::after {
-	content: '';
-	position: absolute;
-	bottom: 0;
-	left: 0;
-	right: 0;
-	height: 1px;
-	background: var(--ink);
-	transform: scaleX(0);
-	transform-origin: left;
-	transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.nav-links a:hover::after {
-	transform: scaleX(1);
-}
-.nav-status {
-	font-family: var(--font-mono);
-	font-size: var(--text-label);
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--ink-mute);
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-}
-.nav-status .ping {
-	width: 7px;
-	height: 7px;
-	border-radius: 50%;
-	background: oklch(65% 0.15 145);
-	box-shadow: 0 0 0 3px oklch(65% 0.15 145 / 0.2);
-	animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse {
-	0%,
-	100% {
-		box-shadow: 0 0 0 3px oklch(65% 0.15 145 / 0.2);
-	}
-	50% {
-		box-shadow: 0 0 0 6px oklch(65% 0.15 145 / 0);
-	}
-}
-@media (max-width: 680px) {
-	.nav-links {
-		display: none;
-	}
-}
-
-/* Hero */
-/* Note: this element is `.wrap .hero`, and the shorthand below resets .wrap's
-   `padding: 0 1.5rem` to 0 on the inline axis — so the hero runs edge-to-edge
-   below 720px. Intentional; use padding-block here if that ever changes. */
-.hero {
-	padding: 5.5rem 0 4.5rem;
-}
-.hero-display {
-	font-family: var(--font-display);
-	font-size: clamp(3.5rem, 9vw, 6.5rem);
-	line-height: 0.98;
-	letter-spacing: -0.03em;
-	font-weight: 400;
-	margin-bottom: 2rem;
-}
-.hero-display em {
-	font-style: italic;
-	color: var(--accent);
-}
-.hero-lede {
-	font-size: var(--text-lede);
-	line-height: 1.6;
-	color: var(--ink-soft);
-	max-width: 36rem;
-	margin-bottom: 2.5rem;
-}
-.hero-meta {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1.25rem 2rem;
-	align-items: center;
-	padding-top: 1.5rem;
-	border-top: 1px solid var(--rule);
-	font-size: var(--text-meta);
-}
-.hero-meta-item {
-	display: flex;
-	flex-direction: column;
-	gap: 0.15rem;
-}
-.hero-meta-item .k {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--ink-mute);
-}
-.hero-meta-item .v {
-	color: var(--ink);
-}
-
-/* Buttons */
-.btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.7rem 1.1rem;
-	border: 1px solid var(--ink);
-	border-radius: 999px;
-	color: var(--ink);
-	font-size: var(--text-meta);
-	font-weight: 500;
-	transition:
-		background 0.25s,
-		color 0.25s,
-		transform 0.2s;
-	cursor: pointer;
-}
-.btn:hover {
-	background: var(--ink);
-	color: var(--bg);
-}
-.btn-arrow {
-	font-family: var(--font-mono);
-	transition: transform 0.25s;
-}
-.btn:hover .btn-arrow {
-	transform: translateX(3px);
-}
-.btn-ghost {
-	border-color: var(--rule);
-	color: var(--ink-soft);
-}
-.btn-ghost:hover {
-	background: transparent;
-	border-color: var(--ink);
-	color: var(--ink);
 }
 
 /* Section head */
@@ -477,70 +317,6 @@ h3 {
 	.section-head {
 		grid-template-columns: 1fr;
 		gap: 0.75rem;
-	}
-}
-
-/* About */
-.about-grid {
-	display: grid;
-	grid-template-columns: 10rem 1fr;
-	gap: 2rem;
-}
-.about-body {
-	font-size: var(--text-body);
-	line-height: 1.75;
-	color: var(--ink-soft);
-	max-width: 62ch;
-}
-.about-body p {
-	margin: 0 0 1.25rem 0;
-}
-.about-body p:last-child {
-	margin-bottom: 0;
-}
-.about-body strong {
-	color: var(--ink);
-	font-weight: 500;
-}
-/* Explicit span, not ::first-letter — that pseudo swallows adjacent punctuation,
-   so a paragraph opening on "I'm" would drop-cap "I'" instead of "I". */
-.about-body .dropcap {
-	font-family: var(--font-display);
-	float: left;
-	font-size: 4.4em;
-	line-height: 0.85;
-	padding: 0.05em 0.12em 0 0;
-	color: var(--accent);
-	font-weight: 400;
-}
-.about-side {
-	display: grid;
-	gap: 1.5rem;
-	font-size: var(--text-meta);
-}
-.about-side-block {
-	display: grid;
-	gap: 0.35rem;
-}
-.about-side-block .k {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--ink-mute);
-}
-.about-side-block .v {
-	color: var(--ink);
-}
-.about-side-block .v-list {
-	display: flex;
-	flex-direction: column;
-	gap: 0.2rem;
-	color: var(--ink-soft);
-}
-@media (max-width: 680px) {
-	.about-grid {
-		grid-template-columns: 1fr;
 	}
 }
 
@@ -627,277 +403,393 @@ h3 {
 	}
 }
 
-/* Experience */
-.exp {
-	display: grid;
-	gap: 0;
+.home-width {
+	width: min(var(--cover-width), calc(100% - 2 * var(--cover-gutter)));
+	margin-inline: auto;
 }
-.exp-row {
-	display: grid;
-	grid-template-columns: 10rem 1fr auto;
-	gap: 2rem;
-	padding: 1.75rem 0;
-	border-bottom: 1px solid var(--rule-soft);
-	align-items: baseline;
+.portfolio {
+	font-size: 16px;
+	line-height: 1.55;
 }
-.exp-row:first-child {
-	border-top: 1px solid var(--rule);
+:where(.portfolio) :where(p, figure) {
+	margin: 0;
 }
-.exp-row .years {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	letter-spacing: 0.08em;
-	color: var(--ink-mute);
-	padding-top: 0.35rem;
-}
-.exp-row .body {
-	display: grid;
-	gap: 0.4rem;
-}
-.exp-row .role {
+:where(.portfolio) :is(h1, h2, h3) {
 	font-family: var(--font-display);
-	font-size: 1.35rem;
-	line-height: 1.2;
 }
-.exp-row .co {
-	font-size: var(--text-sm);
-	color: var(--ink-soft);
+.text-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 44px;
+	color: var(--ink);
+	font-size: 14px;
+	font-weight: 550;
+	text-decoration: none;
 }
-.exp-row .co em {
-	color: var(--ink-mute);
-	font-style: normal;
-}
-.exp-row .loc {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	color: var(--ink-mute);
-	letter-spacing: 0.06em;
-	padding-top: 0.5rem;
-}
-.exp-detail {
-	margin-top: 0.5rem;
-	font-size: var(--text-sm);
-	color: var(--ink-soft);
-	line-height: 1.65;
-	max-width: 62ch;
-}
-.exp-stack {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4rem;
-	margin-top: 0.6rem;
-}
-.exp-stack span {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	padding: 0.2rem 0.55rem;
-	border: 1px solid var(--rule);
-	border-radius: 4px;
-	color: var(--ink-mute);
-}
-@media (max-width: 680px) {
-	.exp-row {
-		grid-template-columns: 1fr;
-		gap: 0.4rem;
-	}
-	.exp-row .loc {
-		padding-top: 0;
-	}
-}
-
-/* Projects */
-.projects {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 1px;
-	background: var(--rule);
-	border: 1px solid var(--rule);
-	border-radius: 4px;
-	overflow: hidden;
-}
-.project {
-	background: var(--bg);
-	padding: 1.75rem;
-	display: grid;
-	gap: 1rem;
-	transition: background 0.3s;
-	position: relative;
-}
-/* Only cards that actually carry a link get the clickable affordance. */
-.project:has(.project-link):hover {
-	background: var(--bg-raised);
-}
-.project-head {
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-}
-.project-title {
-	font-family: var(--font-display);
-	font-size: 1.5rem;
-	line-height: 1.15;
-}
-.project-year {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	color: var(--ink-mute);
-}
-.project-desc {
-	font-size: var(--text-sm);
-	color: var(--ink-soft);
-	line-height: 1.65;
-	max-width: 56ch;
-}
-.project-tags {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4rem;
-	margin-top: 0.2rem;
-}
-.project-tags span {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	padding: 0.2rem 0.55rem;
-	border: 1px solid var(--rule);
-	border-radius: 4px;
-	color: var(--ink-mute);
-	letter-spacing: 0.06em;
-}
-@media (max-width: 680px) {
-	.projects {
-		grid-template-columns: 1fr;
-	}
-}
-
-/* Writing */
-.writing {
-	display: grid;
-	gap: 0;
-}
-.post-row {
-	display: grid;
-	grid-template-columns: 8rem 1fr auto;
-	gap: 2rem;
-	padding: 1.25rem 0;
-	border-bottom: 1px solid var(--rule-soft);
-	align-items: baseline;
-	transition: padding 0.3s;
-	position: relative;
-}
-.post-row:first-child {
-	border-top: 1px solid var(--rule);
-}
-.post-row:hover {
-	padding-left: 0.75rem;
-}
-.post-row::before {
-	content: '';
-	position: absolute;
-	left: -1rem;
-	top: 50%;
-	width: 0;
-	height: 1px;
-	background: var(--ink);
-	transition: width 0.3s;
-}
-.post-row:hover::before {
-	width: 0.5rem;
-}
-.post-row .date {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	color: var(--ink-mute);
-	letter-spacing: 0.06em;
-}
-.post-row .title {
-	font-family: var(--font-display);
-	font-size: 1.35rem;
-	line-height: 1.25;
-}
-.post-row .desc {
-	margin-top: 0.3rem;
-	font-size: var(--text-sm);
-	line-height: 1.6;
-	color: var(--ink-soft);
-}
-.post-row .read {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	color: var(--ink-mute);
-}
-@media (max-width: 680px) {
-	.post-row {
-		grid-template-columns: 1fr;
-		gap: 0.4rem;
-	}
-}
-
-/* Contact */
-/* Same as .hero — this is `.wrap .contact`, and the shorthand drops .wrap's
-   inline padding to 0. Intentional; use padding-block here if that ever changes. */
-.contact {
-	padding: var(--pad-y) 0 calc(var(--pad-y) * 0.5);
-}
-.contact-inner {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 3rem;
-	align-items: end;
-}
-.contact-inner > .contact-links {
-	grid-column: 2;
-}
-.contact-headline {
-	font-family: var(--font-display);
-	font-size: clamp(2.5rem, 6vw, 4.5rem);
-	line-height: 1;
-	letter-spacing: -0.025em;
-}
-.contact-headline em {
-	font-style: italic;
+.text-link:hover {
 	color: var(--accent);
 }
-.contact-links {
-	display: grid;
-	gap: 0.4rem;
-	font-size: var(--text-sm);
+.text-link .link-label {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	text-decoration-thickness: 1px;
 }
-.contact-link {
+.icon-arrow {
+	font: normal 1em/1 var(--font-body);
+}
+
+/* Experience, projects and homepage sections */
+.work-pair {
 	display: grid;
-	grid-template-columns: 6rem 1fr auto;
-	gap: 1rem;
-	padding: 0.7rem 0;
-	border-bottom: 1px solid var(--rule-soft);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(30px, 4.4vw, 70px);
+	border-top: 1px solid var(--rule);
+	padding: 28px 0 46px;
+}
+.work-column {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+.work-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 15px;
+	margin-bottom: 21px;
+	min-height: 62px;
+}
+.work-head h2,
+.section-title {
+	font-size: clamp(40px, 3.9vw, 60px);
+	line-height: 1.04;
+	letter-spacing: -0.035em;
+}
+.work-head .text-link {
+	font-size: 12px;
+}
+.case {
+	display: grid;
+	grid-template-columns: clamp(112px, 9.6vw, 145px) minmax(0, 1fr);
+	gap: clamp(16px, 1.6vw, 25px);
+	align-items: start;
+	margin-bottom: 21px;
+}
+.case-meta {
+	color: var(--ink-mute);
+	font-size: 12px;
+	line-height: 1.4;
+	margin-bottom: 7px;
+}
+.case h3 {
+	font-size: clamp(27px, 2.5vw, 39px);
+	line-height: 1.04;
+	letter-spacing: -0.027em;
+	margin-bottom: 9px;
+}
+.case-copy,
+.row-content p {
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--ink-mute);
+	text-wrap: pretty;
+}
+.case-copy strong {
+	color: var(--ink);
+	font-weight: 600;
+}
+.affiliation,
+.row-content p.affiliation {
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--ink-mute);
+	margin: 0 0 9px;
+}
+.case-links {
+	display: flex;
+	align-items: baseline;
+	gap: 3px 15px;
+	flex-wrap: wrap;
+	margin-top: 6px;
+}
+.case-links a {
+	font-size: 12.5px;
+	justify-content: flex-start;
+	text-align: left;
+}
+.evidence {
+	border-radius: 4px;
+	min-height: 143px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.benchmark {
+	background: var(--visual);
+	padding: 14px 14px 12px;
+	color: var(--accent);
+}
+.bars {
+	display: grid;
+	gap: 8px;
+}
+.bar-row span {
+	display: block;
+	font: normal clamp(23px, 1.9vw, 29px)/1.05 var(--font-display);
+	white-space: nowrap;
+}
+.bar-row i {
+	display: block;
+	height: 5px;
+	margin-top: 5px;
+	background: var(--soft-bar);
+}
+.bar-row:nth-child(2) i {
+	background: var(--accent);
+}
+.evidence-caption {
+	font-size: 10.5px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--ink-mute);
+	margin-top: 12px;
+}
+.graph-thumb {
+	background: var(--graph-bg);
+	color: var(--graph-ink);
 	align-items: center;
-	transition: padding 0.2s;
+	justify-content: center;
+	padding: 10px 5px;
 }
-.contact-link:hover {
-	padding-left: 0.5rem;
+.graph-thumb .evidence-caption {
+	display: inline-flex;
+	align-items: center;
+	min-height: 30px;
+	color: var(--graph-ink);
+	text-underline-offset: 3px;
+	font-size: 11px;
+	margin-top: 2px;
 }
-.contact-link .k {
-	font-family: var(--font-mono);
-	font-size: var(--text-label-sm);
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+.record-list {
+	margin-top: auto;
+	border-bottom: 1px solid var(--rule);
+}
+.record-list summary {
+	min-height: 49px;
+	padding: 9px 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 10px;
+	list-style: none;
+	border-top: 1px solid var(--rule);
+}
+.record-list summary::-webkit-details-marker {
+	display: none;
+}
+.record-list summary::after {
+	content: '+';
+	font: normal 20px/1 var(--font-body);
+	color: var(--ink-mute);
+	width: 16px;
+	text-align: center;
+}
+.record-list details[open] > summary::after {
+	content: '−';
+}
+.row-title {
+	font-family: var(--font-display);
+	font-size: 23px;
+	line-height: 1.15;
+}
+.row-year {
+	font-size: 11.5px;
 	color: var(--ink-mute);
 }
-.contact-link .v {
-	color: var(--ink);
-}
-.contact-link .arr {
-	font-family: var(--font-mono);
+.extra-items > summary {
+	grid-template-columns: minmax(0, 1fr) auto;
 	color: var(--ink-mute);
-	transition: transform 0.2s;
+	font-size: 13px;
 }
-.contact-link:hover .arr {
-	transform: translateX(4px);
-	color: var(--ink);
+.extra-list {
+	padding-left: 14px;
+	border-left: 2px solid var(--rule);
 }
-@media (max-width: 680px) {
-	.contact-inner {
-		grid-template-columns: 1fr;
-		gap: 2rem;
+.row-content {
+	padding: 2px 0 18px;
+	max-width: 58ch;
+}
+.row-content .case-links {
+	margin-top: 4px;
+}
+.project-field {
+	width: 230px;
+	max-width: 100%;
+	height: auto;
+	margin: 2px 0 13px;
+}
+.section-block {
+	border-top: 1px solid var(--rule);
+	padding: 44px 0 47px;
+}
+.about-layout,
+.journal-layout {
+	display: grid;
+	grid-template-columns: 0.83fr 1.17fr;
+	gap: clamp(32px, 5vw, 73px);
+	align-items: start;
+}
+.section-title em {
+	font-weight: 400;
+}
+:lang(zh-CN) .section-title em {
+	font-style: normal;
+}
+:lang(zh-CN) .work-head h2,
+:lang(zh-CN) .section-title {
+	font-size: clamp(33px, 3.1vw, 49px);
+	line-height: 1.2;
+}
+:lang(zh-CN) .case h3 {
+	font-size: clamp(25px, 2.3vw, 36px);
+}
+:lang(zh-CN) .row-title {
+	font-size: 20px;
+}
+@media (max-width: 1000px) {
+	.case {
+		grid-template-columns: 103px minmax(0, 1fr);
+		gap: 15px;
 	}
+	.benchmark {
+		padding: 12px 9px;
+	}
+	.row-year {
+		font-size: 10.5px;
+	}
+	.work-pair {
+		gap: 28px;
+	}
+	.evidence {
+		min-height: 125px;
+	}
+}
+@media (max-width: 800px) {
+	.work-pair {
+		grid-template-columns: 1fr;
+		gap: 24px;
+		padding: 25px 0 35px;
+	}
+	.work-column + .work-column {
+		border-top: 1px solid var(--rule);
+		padding-top: 21px;
+	}
+	.work-head {
+		min-height: auto;
+		margin-bottom: 14px;
+		align-items: center;
+	}
+	.work-head h2,
+	.section-title {
+		font-size: 42px;
+	}
+	.case {
+		grid-template-columns: clamp(105px, 22vw, 150px) minmax(0, 1fr);
+		gap: 17px;
+		margin-bottom: 14px;
+	}
+	.case h3 {
+		font-size: 30px;
+	}
+	.evidence {
+		min-height: 130px;
+	}
+	.case-copy,
+	.row-content p {
+		font-size: 14px;
+	}
+	.section-block {
+		padding: 30px 0 35px;
+	}
+	.about-layout,
+	.journal-layout {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+}
+@media (max-width: 760px) {
+	.row-year {
+		font-size: 11px;
+	}
+	:lang(zh-CN) .work-head h2,
+	:lang(zh-CN) .section-title {
+		font-size: 34px;
+	}
+}
+@media (max-width: 390px) {
+	.case {
+		grid-template-columns: 100px minmax(0, 1fr);
+		gap: 13px;
+	}
+	.row-title {
+		font-size: 21px;
+	}
+	.case h3 {
+		font-size: 26px;
+	}
+	.benchmark {
+		padding: 12px 9px;
+	}
+	:lang(zh-CN) .bar-row span {
+		font-size: 20px;
+	}
+}
+@media (max-width: 355px) {
+	.row-year {
+		display: none;
+	}
+	.record-list summary {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.case {
+		grid-template-columns: 85px minmax(0, 1fr);
+		gap: 11px;
+	}
+	.evidence-caption {
+		font-size: 9px;
+	}
+	.bar-row span {
+		font-size: 21px;
+	}
+	:lang(zh-CN) .bar-row span {
+		font-size: 17.5px;
+	}
+}
+
+/* The homepage quote uses James's original English on both homepages. */
+
+.bar-row:nth-child(2) i {
+	width: 13.75%;
+}
+.graph-thumb svg {
+	max-width: 100%;
+	height: auto;
+	font: 500 10px var(--font-body);
+}
+.graph-thumb a {
+	text-decoration: underline;
+}
+.row-content .work-tags {
+	font-size: 12px;
+	color: var(--ink-mute);
+	margin-top: 7px;
+}
+.record-list summary:focus-visible,
+.hobby-strip summary:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
 }
 
 footer {
@@ -1077,4 +969,19 @@ footer {
 	letter-spacing: -0.03em;
 	line-height: 1;
 	margin-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0s !important;
+		animation-delay: 0s !important;
+		transition-duration: 0s !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
 }

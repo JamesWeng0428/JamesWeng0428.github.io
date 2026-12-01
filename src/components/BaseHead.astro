@@ -19,15 +19,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { title, description, image = FallbackImage, lang = 'en' } = Astro.props;
 
-const latinFamilies = [
-	'Instrument+Serif:ital@0;1',
-	'Inter:wght@400;500;600',
-	'JetBrains+Mono:wght@400;500',
-];
-const latinFontHref = `https://fonts.googleapis.com/css2?${latinFamilies
-	.map((family) => `family=${family}`)
-	.join('&')}&display=swap`;
-
 // Han display face, requested only on the Chinese routes. `text=` is a
 // request-level parameter that subsets every family in the request, so it needs
 // its own <link> — folding it into the one above would strip the Latin faces
@@ -44,10 +35,16 @@ const cjkFontHref =
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href={latinFontHref} />
+{cjkFontHref && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
 {cjkFontHref && <link rel="stylesheet" href={cjkFontHref} />}
+{
+	!['/', '/zh/'].includes(Astro.url.pathname) && (
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+		/>
+	)
+}
 
 <!-- Theme initialization (prevent flash) -->
 <script is:inline>

@@ -1,41 +1,87 @@
 ---
-import SectionHead from './SectionHead.astro';
+import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 import { t, type Lang } from '../i18n';
 
 interface Props {
-	posts: any[];
+	posts: CollectionEntry<'blog'>[];
 	lang?: Lang;
 }
 const { posts, lang = 'en' } = Astro.props;
-const c = t[lang].writing;
-
-// Rough read-time estimate. Swap for a real reading-time lib if you prefer.
-function readTime(body: string | undefined) {
-	if (!body) return `3 ${c.minSuffix}`;
-	const words = body.split(/\s+/).length;
-	return `${Math.max(1, Math.round(words / 220))} ${c.minSuffix}`;
-}
 ---
 
-<section id="writing">
-	<div class="wrap">
-		<SectionHead num={c.sectionNum} title={c.sectionTitle} titleEm={c.sectionTitleEm} />
-		<div class="writing">
-			{
-				posts.map((p) => (
-					<a class="post-row" href={`/blog/${p.id}/`}>
-						<span class="date">
-							<FormattedDate date={p.data.pubDate} />
-						</span>
-						<div>
-							<div class="title">{p.data.title}</div>
-							<p class="desc">{p.data.description}</p>
-						</div>
-						<span class="read">{readTime(p.body)}</span>
-					</a>
-				))
-			}
-		</div>
+<section
+	id="writing"
+	class="home-width section-block journal-layout"
+	aria-labelledby="journal-title"
+>
+	<h2 id="journal-title" class="section-title">{t[lang].writing.sectionTitle}</h2>
+	<div class="journal-list">
+		{
+			posts.map((post, index) => (
+				<a class="journal" href={'/blog/' + post.id + '/'}>
+					<span class="date">
+						<FormattedDate date={post.data.pubDate} {lang} />
+					</span>
+					<h3 lang="en">{post.data.title}</h3>
+					{index === 0 && <p lang="en">{post.data.description}</p>}
+					<span class="icon-arrow" aria-hidden="true">
+						→
+					</span>
+				</a>
+			))
+		}
 	</div>
 </section>
+<style>
+	.journal-list {
+		display: grid;
+	}
+	.journal {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 20px;
+		gap: 6px 18px;
+		padding: 14px 0;
+		border-top: 1px solid var(--rule);
+		text-decoration: none;
+	}
+	.journal:first-child {
+		padding-top: 0;
+		border: 0;
+	}
+	.journal .date {
+		font-size: 12px;
+		color: var(--ink-mute);
+		grid-column: 1;
+	}
+	.journal h3 {
+		font-size: clamp(24px, 2.1vw, 34px);
+		line-height: 1.12;
+		grid-column: 1;
+	}
+	.journal p {
+		font-size: 15px;
+		line-height: 1.55;
+		color: var(--ink-mute);
+		text-wrap: pretty;
+		grid-column: 1;
+	}
+	.journal .icon-arrow {
+		grid-column: 2;
+		grid-row: 1/4;
+		align-self: center;
+	}
+	.journal:hover h3 {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+	}
+	@media (max-width: 800px) {
+		.journal h3 {
+			font-size: 26px;
+		}
+		.journal p {
+			font-size: 14px;
+		}
+	}
+</style>

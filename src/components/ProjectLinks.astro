@@ -1,0 +1,32 @@
+---
+import { t, type Lang } from '../i18n';
+import ArrowLink from './ArrowLink.astro';
+type Project = (typeof t)[Lang]['projects']['items'][number];
+interface Props {
+	project: Project;
+	lang?: Lang;
+}
+const { project, lang = 'en' } = Astro.props;
+const c = t[lang].projects;
+const host = project.url ? new URL(project.url).hostname : '';
+const label =
+	host === 'github.com' ? c.github : host === 'apps.garmin.com' ? c.connectIQ : project.title;
+const resources = project.resources ?? [];
+---
+
+{
+	(project.url || resources.length > 0) && (
+		<div class="case-links">
+			{project.url && (
+				<ArrowLink href={project.url} external>
+					{label}
+				</ArrowLink>
+			)}
+			{resources.map((item) => (
+				<ArrowLink href={item.href} external>
+					{item.label}
+				</ArrowLink>
+			))}
+		</div>
+	)
+}

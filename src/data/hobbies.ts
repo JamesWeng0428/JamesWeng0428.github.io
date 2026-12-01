@@ -16,7 +16,7 @@ export const boulderingMedia: MediaVideo[] = [
 ];
 
 export const cyclingMedia: MediaImage[] = [
-	{ type: 'image', src: '/cycling-1.JPG', alt: 'Cycling — ride 1' },
-	{ type: 'image', src: '/cycling-2.JPG', alt: 'Cycling — ride 2' },
-	{ type: 'image', src: '/cycling-3.JPG', alt: 'Cycling — ride 3' },
+	{ type: 'image', src: '/ride-1.webp', alt: 'Cycling — ride 1' },
+	{ type: 'image', src: '/ride-2.webp', alt: 'Cycling — ride 2' },
+	{ type: 'image', src: '/ride-3.webp', alt: 'Cycling — ride 3' },
 ];

@@ -278,21 +278,40 @@ const resume = {
 	],
 } as const;
 
+const motto = {
+	opening: 'Show up is important.',
+	continuation: "What's more important is to",
+	closing: 'show up consistently',
+};
+
 export const t = {
 	en: {
 		resume,
 		nav: {
 			about: 'About',
-			work: 'Work',
+			work: 'Experience&Project',
 			projects: 'Projects',
-			writing: 'Journals',
+			writing: 'Journal',
 			contact: 'Contact',
 			resume: 'Resume',
 			openToRoles: 'Open to roles',
 			langToggleLabel: '中文',
+			skip: 'Skip to content',
+			toggleTheme: 'Toggle dark mode',
+			openMenu: 'Open menu',
+			closeMenu: 'Close menu',
+			switchLanguage: 'Switch language',
 			langToggleHref: '/zh/',
 		},
 		hero: {
+			motto,
+			interestLabel: 'Research interest',
+			portraits: {
+				label: 'Photos of James',
+				badge: 'Pointing at my name badge in a suit',
+				poster: 'A group photo by a poster board',
+				friends: 'Five people standing together in front of a counter',
+			},
 			eyebrow: 'James Weng · CS + Education @ UIUC',
 			titleLine1: 'Engineer by craft,',
 			titleLine2Em: 'writer by habit.',
@@ -346,6 +365,8 @@ export const t = {
 			boulderIgLink: 'Instagram',
 			boulderDescEnd: '!',
 			cyclingTitle: 'Cycling',
+			previousPhoto: 'Previous cycling photo',
+			nextPhoto: 'Next cycling photo',
 			cyclingLabel: 'On the road',
 			cyclingDescPre:
 				'I also love cycling and have a GIANT Propel ADV SL. If you love ride too, find me on ',
@@ -364,11 +385,18 @@ export const t = {
 		},
 		experience: {
 			sectionNum: '§ 02 / Work',
-			sectionTitle: "Where I've",
-			sectionTitleEm: 'built things.',
+			sectionTitle: 'Experience',
+			more: '{count} more roles',
+			benchmark: {
+				unit: 'min',
+				label: 'Regression testing',
+				description:
+					'The time for each round of regression tests went from about 40 minutes to 5.5 minutes.',
+			},
 			items: [
 				{
 					years: 'Summer 2026 – Present',
+					id: 'internship',
 					role: 'Software Engineering Intern',
 					co: 'Shenzhen Smart City Technology Development Group',
 					coNote: '',
@@ -388,6 +416,7 @@ export const t = {
 				},
 				{
 					years: 'Aug 2025 – Aug 2026',
+					id: 'cs124',
 					role: 'CS 124 Course Assistant',
 					co: 'Siebel School of Computing and Data Science',
 					coNote: 'UIUC',
@@ -430,8 +459,14 @@ export const t = {
 		},
 		projects: {
 			sectionNum: '§ 04 / Projects',
-			sectionTitle: 'Selected',
-			sectionTitleEm: 'work.',
+			sectionTitle: 'Projects',
+			more: '{count} more projects',
+			datasetLabel: 'Dataset excerpt',
+			graphDescription: 'Annotated equations 1, 2, 4, 5 and 7 from dataset article 0903.0173.',
+			fieldDescription:
+				'Power Ruler showing live power, average and maximum power and the power zone.',
+			github: 'GitHub',
+			connectIQ: 'Garmin Connect IQ',
 			items: [
 				{
 					title: 'Release Impact Analyzer',
@@ -441,6 +476,7 @@ export const t = {
 					tags: ['CS 410', 'C++', 'Python', 'BM25'],
 				},
 				{
+					id: 'power-ruler',
 					title: 'Power Ruler',
 					year: '2026',
 					url: 'https://apps.garmin.com/apps/784bc8be-3076-4d78-8fe9-d5f7f9b8cafc',
@@ -522,6 +558,7 @@ export const t = {
 					],
 				},
 				{
+					id: 'derivation-graph-builder',
 					title: 'Derivation Graph Builder',
 					year: 'My contribution · Spring 2026',
 					url: 'https://github.com/MLPgroup/Derivation-Tree',
@@ -533,8 +570,7 @@ export const t = {
 		},
 		writing: {
 			sectionNum: '§ 05 / Writing',
-			sectionTitle: 'Essays &',
-			sectionTitleEm: 'notebooks.',
+			sectionTitle: 'Journal',
 			minSuffix: 'min',
 		},
 		contact: {
@@ -556,7 +592,7 @@ export const t = {
 			pagesHeading: 'Pages',
 			home: 'Home',
 			projects: 'Projects',
-			journals: 'Journals',
+			journals: 'Journal',
 			resume: 'Resume',
 			connectHeading: 'Connect',
 			rights: 'All rights reserved.',
@@ -570,16 +606,29 @@ export const t = {
 		resume,
 		nav: {
 			about: '关于',
-			work: '经历',
+			work: '经历与项目',
 			projects: '项目',
 			writing: '随笔',
 			contact: '联系',
 			resume: '简历',
 			openToRoles: '在找新机会',
 			langToggleLabel: 'EN',
+			skip: '跳到正文',
+			toggleTheme: '切换深色模式',
+			openMenu: '打开菜单',
+			closeMenu: '关闭菜单',
+			switchLanguage: '切换语言',
 			langToggleHref: '/',
 		},
 		hero: {
+			motto,
+			interestLabel: '研究兴趣',
+			portraits: {
+				label: 'James 的照片',
+				badge: '穿着西装，指着自己的胸牌',
+				poster: '在海报旁的合照',
+				friends: '五人在柜台前的合照',
+			},
 			eyebrow: 'James Weng · 伊利诺伊大学香槟分校 · 计算机科学 + 教育',
 			titleLine1: '工程是手艺,',
 			titleLine2Em: '写作是习惯。',
@@ -631,6 +680,8 @@ export const t = {
 			boulderIgLink: 'Instagram',
 			boulderDescEnd: ' 上找到我!',
 			cyclingTitle: '骑行',
+			previousPhoto: '上一张骑行照片',
+			nextPhoto: '下一张骑行照片',
 			cyclingLabel: '上路',
 			cyclingDescPre: '我也爱骑车,有一辆 GIANT Propel ADV SL。你要是也骑,欢迎来 ',
 			cyclingStravaLink: 'Strava',
@@ -648,11 +699,17 @@ export const t = {
 		},
 		experience: {
 			sectionNum: '§ 02 / 经历',
-			sectionTitle: '我待过的',
-			sectionTitleEm: '地方。',
+			sectionTitle: '经历',
+			more: '另外 {count} 段经历',
+			benchmark: {
+				unit: '分钟',
+				label: '回归测试',
+				description: '每轮回归测试从约 40 分钟缩短到 5.5 分钟。',
+			},
 			items: [
 				{
 					years: '2026 年夏 – 至今',
+					id: 'internship',
 					role: '软件工程实习生',
 					co: '深圳市智慧城市科技发展集团有限公司',
 					coNote: '',
@@ -672,6 +729,7 @@ export const t = {
 				},
 				{
 					years: '2025 年 8 月 – 2026 年 8 月',
+					id: 'cs124',
 					role: 'CS 124 课程助教',
 					co: 'Siebel 计算与数据科学学院',
 					coNote: 'UIUC',
@@ -712,8 +770,13 @@ export const t = {
 		},
 		projects: {
 			sectionNum: '§ 04 / 项目',
-			sectionTitle: '一些',
-			sectionTitleEm: '作品。',
+			sectionTitle: '项目',
+			more: '另外 {count} 个项目',
+			datasetLabel: '数据集节选',
+			graphDescription: '来自数据集中文章 0903.0173 的方程 1、2、4、5 和 7 的标注关系。',
+			fieldDescription: 'Power Ruler 显示当前功率、平均和最大功率以及功率区间。',
+			github: 'GitHub',
+			connectIQ: 'Garmin Connect IQ',
 			items: [
 				{
 					title: 'Release Impact Analyzer',
@@ -723,6 +786,7 @@ export const t = {
 					tags: ['CS 410', 'C++', 'Python', 'BM25'],
 				},
 				{
+					id: 'power-ruler',
 					title: 'Power Ruler',
 					year: '2026',
 					url: 'https://apps.garmin.com/apps/784bc8be-3076-4d78-8fe9-d5f7f9b8cafc',
@@ -804,6 +868,7 @@ export const t = {
 					],
 				},
 				{
+					id: 'derivation-graph-builder',
 					title: 'Derivation Graph Builder',
 					year: '我参与的时间 · 2026 年春',
 					url: 'https://github.com/MLPgroup/Derivation-Tree',
@@ -815,8 +880,7 @@ export const t = {
 		},
 		writing: {
 			sectionNum: '§ 05 / 随笔',
-			sectionTitle: '随笔,',
-			sectionTitleEm: '也写笔记。',
+			sectionTitle: '随笔',
 			minSuffix: '分钟',
 		},
 		contact: {
@@ -864,7 +928,7 @@ export const ZH_DISPLAY_TEXT: string = (() => {
 	const parts: string[] = [
 		z.hero.titleLine1,
 		z.hero.titleLine2Em,
-		...sections.flatMap((s) => [s.sectionTitle, s.sectionTitleEm]),
+		...sections.flatMap((s) => [s.sectionTitle, 'sectionTitleEm' in s ? s.sectionTitleEm : '']),
 		z.hobbies.boulderTitle,
 		z.hobbies.cyclingTitle,
 		...z.experience.items.map((i) => i.role),

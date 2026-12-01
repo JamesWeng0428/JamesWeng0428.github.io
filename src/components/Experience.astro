@@ -1,40 +1,60 @@
 ---
-import SectionHead from './SectionHead.astro';
 import { t, type Lang } from '../i18n';
-
+import ArrowLink from './ArrowLink.astro';
+import WorkFeature from './WorkFeature.astro';
+import WorkList from './WorkList.astro';
 interface Props {
 	lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
 const c = t[lang].experience;
+const featured = c.items.find((entry) => entry.id === 'internship');
+const pinned = c.items.find((entry) => entry.id === 'cs124');
+const remaining = c.items.filter((entry) => entry !== featured && entry !== pinned);
 ---
 
-<section id="work">
-	<div class="wrap">
-		<SectionHead num={c.sectionNum} title={c.sectionTitle} titleEm={c.sectionTitleEm} />
-		<div class="exp">
-			{
-				c.items.map((e) => (
-					<div class="exp-row">
-						<span class="years">{e.years}</span>
-						<div class="body">
-							<div class="role">{e.role}</div>
-							<div class="co">
-								{e.co} {e.coNote && <em>· {e.coNote}</em>}
-							</div>
-							<p class="exp-detail">{e.detail}</p>
-							{e.stack.length > 0 && (
-								<div class="exp-stack">
-									{e.stack.map((s) => (
-										<span>{s}</span>
-									))}
-								</div>
-							)}
-						</div>
-						<span class="loc">{e.loc}</span>
-					</div>
-				))
-			}
-		</div>
+<section id="experience" class="work-column" aria-labelledby="experience-title">
+	<div class="work-head">
+		<h2 id="experience-title">{c.sectionTitle}</h2><ArrowLink href="/resume/"
+			>{t[lang].nav.resume}</ArrowLink
+		>
 	</div>
+	{
+		featured && (
+			<WorkFeature
+				id={featured.id}
+				title={featured.role}
+				year={featured.years}
+				description={featured.detail}
+				highlight="57,754"
+				affiliation={[featured.co, featured.coNote].filter(Boolean).join(' · ')}
+			>
+				<figure
+					slot="evidence"
+					class="evidence benchmark"
+					role="img"
+					aria-label={c.benchmark.description}
+				>
+					<div class="bars" aria-hidden="true">
+						<>
+							<div class="bar-row">
+								<>
+									<span>≈40 {c.benchmark.unit}</span>
+									<i />
+								</>
+							</div>
+							<div class="bar-row">
+								<>
+									<span>5.5 {c.benchmark.unit}</span>
+									<i />
+								</>
+							</div>
+						</>
+					</div>
+					<figcaption class="evidence-caption">{c.benchmark.label}</figcaption>
+				</figure>
+			</WorkFeature>
+		)
+	}
+	<WorkList {pinned} {remaining} more={c.more} {lang} />
 </section>

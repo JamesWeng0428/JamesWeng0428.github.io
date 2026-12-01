@@ -1,39 +1,48 @@
 ---
-import SectionHead from './SectionHead.astro';
 import { t, type Lang } from '../i18n';
-
 interface Props {
 	lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
-const c = t[lang].contact;
-const year = new Date().getFullYear();
 ---
 
-<section id="contact" style="border-bottom: none;">
-	<div class="wrap contact">
-		<SectionHead num={c.sectionNum} title={c.sectionTitle} titleEm={c.sectionTitleEm} />
-		<div class="contact-inner">
-			<div class="contact-links">
-				{
-					c.items.map((item) => (
-						<a
-							class="contact-link"
-							href={item.href}
-							target={item.href.startsWith('http') ? '_blank' : undefined}
-							rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-						>
-							<span class="k">{item.k}</span>
-							<span class="v">{item.v}</span>
-							<span class="arr">↗</span>
-						</a>
-					))
-				}
-			</div>
-		</div>
-		<footer>
-			<span>© James Weng — {year}</span>
-			<span>{c.footerLoc}</span>
-		</footer>
-	</div>
-</section>
+<footer id="contact" class="home-width contact-bar">
+	<span>{t[lang].nav.contact}</span>
+	<nav aria-label={t[lang].nav.contact}>
+		{
+			t[lang].contact.items.map((item) => (
+				<a class="text-link" href={item.href}>
+					<span class="link-label">{item.k}</span>
+				</a>
+			))
+		}
+	</nav>
+</footer>
+<style>
+	.contact-bar {
+		border-top: 1px solid var(--rule);
+		padding: 19px 0 28px;
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		gap: 14px 30px;
+		flex-wrap: wrap;
+		font: 14px/1.55 var(--font-body);
+		letter-spacing: normal;
+		text-transform: none;
+		color: var(--ink);
+	}
+	.contact-bar > span {
+		color: var(--ink-mute);
+	}
+	.contact-bar nav {
+		display: flex;
+		gap: 4px 20px;
+		flex-wrap: wrap;
+	}
+	@media (max-width: 760px) {
+		.contact-bar {
+			gap: 5px 15px;
+		}
+	}
+</style>

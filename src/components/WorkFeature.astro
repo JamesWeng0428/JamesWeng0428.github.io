@@ -1,0 +1,25 @@
+---
+interface Props {
+	id?: string;
+	title: string;
+	year: string;
+	description: string;
+	highlight: string;
+	affiliation?: string;
+}
+const { id, title, year, description, highlight, affiliation } = Astro.props;
+const fragments = description.split(highlight);
+---
+
+<article class="case" {id}>
+	<slot name="evidence" />
+	<div>
+		<p class="case-meta">{year}</p>
+		<h3>{title}</h3>
+		{affiliation && <p class="affiliation">{affiliation}</p>}
+		<p class="case-copy">
+			{fragments.map((part, index) => (index === 0 ? part : [<strong>{highlight}</strong>, part]))}
+		</p>
+		<slot />
+	</div>
+</article>

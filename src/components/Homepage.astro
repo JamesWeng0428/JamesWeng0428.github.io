@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Projects from './Projects.astro';
+import Writing from './Writing.astro';
+import Contact from './Contact.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+	lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const { title, description } = t[lang].site;
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout {title} {description} {lang} showFooter={false}>
+	<main id="main-content" class="portfolio">
+		<Hero {lang} />
+		<div class="home-width work-pair" id="work" tabindex="-1">
+			<Experience {lang} />
+			<Projects {lang} />
+		</div>
+		<About {lang} />
+		<Writing {lang} {posts} />
+	</main>
+	<Contact {lang} />
+</BaseLayout>

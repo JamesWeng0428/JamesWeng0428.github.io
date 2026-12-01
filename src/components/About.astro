@@ -1,6 +1,6 @@
 ---
-import SectionHead from './SectionHead.astro';
-import { t, type Lang, sectionHref } from '../i18n';
+import Hobbies from './Hobbies.astro';
+import { t, type Lang } from '../i18n';
 
 interface Props {
 	lang?: Lang;
@@ -9,43 +9,35 @@ const { lang = 'en' } = Astro.props;
 const c = t[lang].about;
 ---
 
-<section id="about">
-	<div class="wrap">
-		<SectionHead num={c.sectionNum} title={c.sectionTitle} titleEm={c.sectionTitleEm} />
-		<div class="about-grid">
-			<aside class="about-side">
-				<div class="about-side-block">
-					<span class="k">{c.sideNowK}</span>
-					<span class="v"
-						>{c.sideNowV1}<a href={sectionHref(lang, 'work')}>{c.sideNowLink}</a>{c.sideNowV2}</span
-					>
-				</div>
-				<div class="about-side-block">
-					<span class="k">{c.sideHobbiesK}</span>
-					<div class="v-list">
-						{c.sideHobbies.map((h) => <span>{h}</span>)}
-					</div>
-				</div>
-				<div class="about-side-block">
-					<span class="k">{c.sideLanguagesK}</span>
-					<div class="v-list">
-						{c.sideLanguages.map((l) => <span>{l}</span>)}
-					</div>
-				</div>
-			</aside>
-			<div class="about-body">
-				<p>
-					<span class="dropcap">{c.body1Pre.charAt(0)}</span>{c.body1Pre.slice(1)}<strong
-						>{c.body1Strong}</strong
-					>{c.body1Post}
-				</p>
-				<p>
-					{c.body2Pre}<strong>{c.body2Strong}</strong>{c.body2Post}
-				</p>
-				<p>
-					{c.body3Pre}<strong>{c.body3Strong}</strong>{c.body3Post}
-				</p>
-			</div>
-		</div>
+<section id="about" class="home-width section-block about-layout" aria-labelledby="about-title">
+	<div>
+		<h2 id="about-title" class="section-title">
+			{c.sectionTitle}{lang === 'en' ? ' ' : ''}<em>{c.sectionTitleEm}</em>
+		</h2>
+		<Hobbies {lang} />
+	</div>
+	<div class="about-copy">
+		<p>{c.body1Pre}<strong>{c.body1Strong}</strong>{c.body1Post}</p>
+		<p>{c.body2Pre}<strong>{c.body2Strong}</strong>{c.body2Post}</p>
+		<p>{c.body3Pre}<strong>{c.body3Strong}</strong>{c.body3Post}</p>
+		<p>{t[lang].hero.lede}</p>
 	</div>
 </section>
+<style>
+	.about-copy p {
+		color: var(--ink-mute);
+		font-size: 17px;
+		line-height: 1.68;
+		margin: 0 0 13px;
+		text-wrap: pretty;
+	}
+	.about-copy strong {
+		color: var(--ink);
+		font-weight: 600;
+	}
+	@media (max-width: 800px) {
+		.about-copy p {
+			font-size: 16px;
+		}
+	}
+</style>

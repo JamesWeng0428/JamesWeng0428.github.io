@@ -1,0 +1,31 @@
+---
+import WorkRow from './WorkRow.astro';
+import type { ComponentProps } from 'astro/types';
+import type { Lang } from '../i18n';
+type Entry = ComponentProps<typeof WorkRow>['entry'];
+interface Props {
+	pinned?: Entry;
+	remaining: Entry[];
+	more: string;
+	lang?: Lang;
+}
+const { pinned, remaining, more, lang = 'en' } = Astro.props;
+---
+
+<div class="record-list">
+	{pinned && <WorkRow entry={pinned} {lang} />}
+	{
+		remaining.length > 0 && (
+			<details class="extra-items">
+				<summary>
+					<span>{more.replace('{count}', String(remaining.length))}</span>
+				</summary>
+				<div class="extra-list">
+					{remaining.map((entry) => (
+						<WorkRow {entry} {lang} />
+					))}
+				</div>
+			</details>
+		)
+	}
+</div>

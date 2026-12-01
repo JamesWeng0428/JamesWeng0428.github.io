@@ -1,0 +1,52 @@
+---
+import { t, type Lang } from '../i18n';
+import ProjectLinks from './ProjectLinks.astro';
+
+type Role = (typeof t)[Lang]['experience']['items'][number];
+type Project = (typeof t)[Lang]['projects']['items'][number];
+interface Props {
+	entry: Role | Project;
+	lang?: Lang;
+}
+const { entry, lang = 'en' } = Astro.props;
+const role = 'role' in entry ? entry : undefined;
+const project = 'title' in entry ? entry : undefined;
+---
+
+<details class="work-row" id={entry.id}>
+	<summary
+		><span class="row-title">{role ? role.role : project?.title}</span><span class="row-year"
+			>{role ? role.years : project?.year}</span
+		></summary
+	>
+	<div class="row-content">
+		{
+			role && (
+				<>
+					<p class="affiliation">{[role.co, role.coNote, role.loc].filter(Boolean).join(' · ')}</p>
+					<p>{role.detail}</p>
+					{role.stack.length > 0 && <p class="work-tags">{role.stack.join(' · ')}</p>}
+				</>
+			)
+		}
+		{
+			project && (
+				<>
+					{project.id === 'power-ruler' && (
+						<img
+							class="project-field"
+							src="/images/power-ruler.png"
+							width="480"
+							height="176"
+							loading="lazy"
+							alt={t[lang].projects.fieldDescription}
+						/>
+					)}
+					<p>{project.desc}</p>
+					<ProjectLinks {project} {lang} />
+					<p class="work-tags">{project.tags.join(' · ')}</p>
+				</>
+			)
+		}
+	</div>
+</details>

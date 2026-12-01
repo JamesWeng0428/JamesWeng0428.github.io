@@ -1,0 +1,17 @@
+---
+interface Props {
+	href: string;
+	external?: boolean;
+	arrow?: string;
+}
+const { href, external = false, arrow = '↗' } = Astro.props;
+---
+
+<a
+	class="text-link"
+	{href}
+	target={external ? '_blank' : undefined}
+	rel={external ? 'noopener noreferrer' : undefined}
+>
+	<span class="link-label"><slot /></span><span class="icon-arrow" aria-hidden="true">{arrow}</span>
+</a>

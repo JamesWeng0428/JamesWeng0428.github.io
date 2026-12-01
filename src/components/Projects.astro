@@ -1,92 +1,90 @@
 ---
-import SectionHead from './SectionHead.astro';
 import { t, type Lang } from '../i18n';
-
+import WorkFeature from './WorkFeature.astro';
+import WorkList from './WorkList.astro';
+import ProjectLinks from './ProjectLinks.astro';
 interface Props {
 	lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
 const c = t[lang].projects;
+const featured = c.items.find((entry) => entry.id === 'derivation-graph-builder');
+const pinned = c.items.find((entry) => entry.id === 'power-ruler');
+const remaining = c.items.filter((entry) => entry !== featured && entry !== pinned);
+const nodes = [
+	{ label: 1, x: 10, y: 25 },
+	{ label: 2, x: 39, y: 25 },
+	{ label: 4, x: 68, y: 25 },
+	{ label: 7, x: 98, y: 25 },
+	{ label: 5, x: 68, y: 65 },
+];
 ---
 
-<section id="projects">
-	<div class="wrap">
-		<SectionHead num={c.sectionNum} title={c.sectionTitle} titleEm={c.sectionTitleEm} />
-		<div class="projects">
-			{
-				c.items.map((p) => {
-					const inner = (
-						<>
-							<div class="project-head">
-								<h3 class="project-title">{p.title}</h3>
-								<span class="project-year">{p.year}</span>
-							</div>
-							<p class="project-desc">{p.desc}</p>
-							<div class="project-tags">
-								{p.tags.map((t) => (
-									<span>{t}</span>
-								))}
-							</div>
-						</>
-					);
-					return (
-						<article class="project">
-							{p.url ? (
-								<a href={p.url} target="_blank" rel="noopener noreferrer" class="project-link">
-									{inner}
-								</a>
-							) : (
-								inner
-							)}
-							{'resources' in p && (
-								<ul class="project-resources">
-									{p.resources.map((link) => (
-										<li>
-											<a href={link.href}>{link.label}</a>
-										</li>
-									))}
-								</ul>
-							)}
-						</article>
-					);
-				})
-			}
-		</div>
-	</div>
+<section id="projects" class="work-column" aria-labelledby="projects-title">
+	<div class="work-head"><h2 id="projects-title">{c.sectionTitle}</h2></div>
+	{
+		featured && (
+			<WorkFeature
+				id={featured.id}
+				title={featured.title}
+				year={featured.year}
+				description={featured.desc}
+				highlight="MIDGARD Voting Ensemble"
+			>
+				<figure slot="evidence" class="evidence graph-thumb">
+					<svg
+						viewBox="0 0 108 82"
+						width="108"
+						height="82"
+						role="img"
+						aria-label={c.graphDescription}
+					>
+						<defs>
+							<marker
+								id="graph-arrow"
+								viewBox="0 0 6 6"
+								markerWidth="5"
+								markerHeight="5"
+								refX="5"
+								refY="3"
+								orient="auto"
+							>
+								<path d="M1 1 L5 3 L1 5" fill="none" stroke="currentColor" />
+							</marker>
+						</defs>
+						<g fill="none" stroke="currentColor" marker-end="url(#graph-arrow)">
+							<>
+								<path d="M20 25 H29" />
+								<path d="M49 25 H58" />
+								<path d="M78 25 H88" />
+								<path d="M74 57 L92 33" />
+							</>
+						</g>
+						{nodes.map(({ label, x, y }) => (
+							<g>
+								<circle cx={x} cy={y} r="8.5" fill="none" stroke="currentColor" />
+								<text
+									x={x}
+									y={y}
+									text-anchor="middle"
+									dominant-baseline="central"
+									fill="currentColor"
+								>
+									{label}
+								</text>
+							</g>
+						))}
+					</svg>
+					<a
+						class="evidence-caption"
+						href="https://github.com/MLPgroup/Derivation-Tree/blob/main/mdgd.json"
+					>
+						{c.datasetLabel}
+					</a>
+				</figure>
+				<ProjectLinks project={featured} {lang} />
+			</WorkFeature>
+		)
+	}
+	<WorkList {pinned} {remaining} more={c.more} {lang} />
 </section>
-
-<style>
-	.project-resources {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
-		list-style: none;
-		padding: 0;
-		font-size: var(--text-sm);
-	}
-	.project-resources a {
-		text-decoration: underline;
-		text-underline-offset: 3px;
-	}
-	.project-link {
-		color: inherit;
-		text-decoration: none;
-		display: block;
-	}
-	/* Stretch the hit area over the whole card, including its padding. */
-	.project-link::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-	/* Ring the whole card rather than just the inner text box. */
-	.project-link:focus-visible {
-		outline: none;
-	}
-	.project:has(.project-link:focus-visible) {
-		outline: 2px solid var(--accent);
-		outline-offset: -2px;
-	}
-</style>

@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { fade } from 'astro:transitions';
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import { t, sectionHref } from '../i18n';
 
 type BlogData = CollectionEntry<'blog'>['data'];
 
@@ -19,6 +20,9 @@ const { title, description, pubDate, updatedDate, prevPost, nextPost } = Astro.p
 	<main id="main-content" transition:animate={fade({ duration: '0.3s' })}>
 		<article>
 			<div class="prose">
+				<a class="journal-back" href={sectionHref('en', 'writing')}
+					><span aria-hidden="true">←</span> {t.en.nav.writing}</a
+				>
 				<div class="title">
 					<div class="date">
 						<FormattedDate date={pubDate} />
@@ -71,30 +75,55 @@ const { title, description, pubDate, updatedDate, prevPost, nextPost } = Astro.p
 			transition: width 0.1s linear;
 		}
 		main {
-			width: calc(100% - 2em);
-			max-width: 100%;
-			margin: 0;
+			width: min(65ch, calc(100% - 2 * var(--cover-gutter)));
+			margin-inline: auto;
 		}
 		.prose {
-			width: 720px;
-			max-width: calc(100% - 2em);
-			margin: auto;
-			padding: var(--space-xl) 1em;
-			color: var(--ink-soft);
-			font-size: var(--text-body);
-			line-height: 1.85;
+			padding: 48px 0 80px;
+			color: var(--ink);
+			font-size: 18px;
+			line-height: 1.78;
+			overflow-wrap: break-word;
+		}
+		.journal-back {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			gap: 8px;
+			color: var(--ink);
+			font-size: 14px;
+			font-weight: 550;
+			text-decoration: underline;
+			text-underline-offset: 4px;
+			margin-bottom: 20px;
 		}
 		.title {
-			margin-bottom: var(--space-xl);
-			padding: var(--space-lg) 0 var(--space-md);
-			text-align: left;
-			line-height: 1;
+			margin-bottom: 32px;
+		}
+		.title hr {
+			display: none;
 		}
 		.title h1 {
-			margin: 0 0 0.4em 0;
-			font-size: clamp(2rem, 6vw, 3rem);
-			letter-spacing: -0.02em;
-			line-height: 1.1;
+			margin: 7px 0 0;
+			font: 400 clamp(50px, 6.6vw, 88px)/0.99 var(--font-display);
+			letter-spacing: -0.04em;
+		}
+		.prose :global(p),
+		.prose :global(ul),
+		.prose :global(ol),
+		.prose :global(blockquote) {
+			margin: 0 0 1.3em;
+		}
+		.prose :global(p a) {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+		@media (max-width: 760px) {
+			.prose {
+				padding: 26px 0 48px;
+				font-size: 17px;
+				line-height: 1.72;
+			}
 		}
 		.date {
 			margin-bottom: 0.5em;
