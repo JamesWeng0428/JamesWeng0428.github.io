@@ -5,6 +5,7 @@ export const DEFAULT_LANG: Lang = 'en';
 const derivationPaper = 'https://openreview.net/forum?id=Z1BIcq3OfW';
 const seizurePaper = 'https://doi.org/10.54097/gp3axg67';
 const wristbandUtilityModel = 'https://patents.google.com/patent/DE202023107669U1/en';
+const releaseImpactRepo = 'https://github.com/JamesWeng0428/release-impact-analyzer';
 
 export function homeHref(lang: Lang): string {
 	return lang === 'zh' ? '/zh/' : '/';
@@ -386,6 +387,16 @@ export const t = {
 					stack: [],
 				},
 				{
+					years: 'Aug 2025 – Aug 2026',
+					role: 'CS 124 Course Assistant',
+					co: 'Siebel School of Computing and Data Science',
+					coNote: 'UIUC',
+					loc: 'Champaign, IL',
+					detail:
+						'Guide 300 students through problem decomposition on assignments spanning data structures, algorithms, and programming.',
+					stack: [],
+				},
+				{
 					years: 'Spring 2026',
 					role: 'URSA Research Mentee',
 					co: 'University of Illinois Urbana-Champaign',
@@ -422,6 +433,13 @@ export const t = {
 			sectionTitle: 'Selected',
 			sectionTitleEm: 'work.',
 			items: [
+				{
+					title: 'Release Impact Analyzer',
+					year: 'Fall 2026',
+					url: releaseImpactRepo,
+					desc: 'I built a tool to search Garmin Connect App Store reviews and compare connectivity complaints across app versions.',
+					tags: ['CS 410', 'C++', 'Python', 'BM25'],
+				},
 				{
 					title: 'Power Ruler',
 					year: '2026',
@@ -653,6 +671,15 @@ export const t = {
 					stack: [],
 				},
 				{
+					years: '2025 年 8 月 – 2026 年 8 月',
+					role: 'CS 124 课程助教',
+					co: 'Siebel 计算与数据科学学院',
+					coNote: 'UIUC',
+					loc: '美国伊利诺伊州 香槟',
+					detail: '帮助 300 名学生把作业里的问题拆成小步骤，内容涵盖数据结构、算法和编程。',
+					stack: [],
+				},
+				{
 					years: '2026 年春',
 					role: 'URSA 科研学员',
 					co: '伊利诺伊大学香槟分校',
@@ -688,6 +715,13 @@ export const t = {
 			sectionTitle: '一些',
 			sectionTitleEm: '作品。',
 			items: [
+				{
+					title: 'Release Impact Analyzer',
+					year: '2026 年秋',
+					url: releaseImpactRepo,
+					desc: '我做了一个工具，可以搜索 Garmin Connect 在 App Store 上的评论，比较不同版本里用户反馈的连接问题。',
+					tags: ['CS 410', 'C++', 'Python', 'BM25'],
+				},
 				{
 					title: 'Power Ruler',
 					year: '2026',
