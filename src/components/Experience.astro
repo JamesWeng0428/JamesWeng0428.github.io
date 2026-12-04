@@ -8,9 +8,11 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const c = t[lang].experience;
-const featured = c.items.find((entry) => entry.id === 'internship');
-const pinned = c.items.find((entry) => entry.id === 'cs124');
-const remaining = c.items.filter((entry) => entry !== featured && entry !== pinned);
+const featuredId = 'internship';
+const pinnedId = 'cs124';
+const featured = c.items.find((entry) => entry.id === featuredId);
+const pinned = c.items.find((entry) => entry.id === pinnedId);
+const remaining = c.items.filter((entry) => entry.id !== featuredId && entry.id !== pinnedId);
 ---
 
 <section id="experience" class="work-column" aria-labelledby="experience-title">

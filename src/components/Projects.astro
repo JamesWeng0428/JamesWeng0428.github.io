@@ -8,9 +8,11 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const c = t[lang].projects;
-const featured = c.items.find((entry) => entry.id === 'derivation-graph-builder');
-const pinned = c.items.find((entry) => entry.id === 'power-ruler');
-const remaining = c.items.filter((entry) => entry !== featured && entry !== pinned);
+const featuredId = 'derivation-graph-builder';
+const pinnedId = 'power-ruler';
+const featured = c.items.find((entry) => entry.id === featuredId);
+const pinned = c.items.find((entry) => entry.id === pinnedId);
+const remaining = c.items.filter((entry) => entry.id !== featuredId && entry.id !== pinnedId);
 const nodes = [
 	{ label: 1, x: 10, y: 25 },
 	{ label: 2, x: 39, y: 25 },

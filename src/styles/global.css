@@ -453,6 +453,21 @@ h3 {
 	display: flex;
 	flex-direction: column;
 }
+@media (min-width: 801px) {
+	/* Align the list starts even when one column has more open entries. */
+	.work-pair {
+		row-gap: 0;
+	}
+	.work-column {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+	}
+	.work-column > .record-list {
+		align-self: start;
+		margin-top: 0;
+	}
+}
 .work-head {
 	display: flex;
 	align-items: baseline;
@@ -670,7 +685,7 @@ h3 {
 		font-size: 10.5px;
 	}
 	.work-pair {
-		gap: 28px;
+		column-gap: 28px;
 	}
 	.evidence {
 		min-height: 125px;
