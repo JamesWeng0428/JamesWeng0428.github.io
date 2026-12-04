@@ -39,15 +39,6 @@ const c = t[lang].hobbies;
 					))
 				}
 			</div>
-			<div class="hobby-stats">
-				{
-					c.boulderStats.map((s) => (
-						<span>
-							{s.label} · <b>{s.value}</b>
-						</span>
-					))
-				}
-			</div>
 		</div>
 	</details>
 	<details id="cycling" class="hobby-block">
@@ -80,15 +71,6 @@ const c = t[lang].hobbies;
 					<button type="button" aria-label={c.nextPhoto}>→</button>
 				</div>
 			</ride-gallery>
-			<div class="hobby-stats">
-				{
-					c.cyclingStats.map((s) => (
-						<span>
-							{s.label} · <b>{s.value}</b>
-						</span>
-					))
-				}
-			</div>
 		</div>
 	</details>
 </div>
@@ -139,13 +121,6 @@ const c = t[lang].hobbies;
 	.hobby-desc {
 		font-size: 15px;
 		line-height: 1.55;
-	}
-	.hobby-stats {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px 15px;
-		font-size: 12px;
-		color: var(--ink-mute);
 	}
 	@media (max-width: 800px) {
 		.hobby-strip {
@@ -247,10 +222,6 @@ const c = t[lang].hobbies;
 		}
 		.gallery-videos {
 			grid-template-columns: 1fr;
-		}
-		.hobby-stats {
-			flex-wrap: wrap;
-			gap: 0.5rem 1rem;
 		}
 	}
 </style>

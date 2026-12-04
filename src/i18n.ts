@@ -355,8 +355,7 @@ export const t = {
 			sectionTitle: 'Off the',
 			sectionTitleEm: 'keyboard.',
 			boulderTitle: 'Bouldering',
-			boulderDescPre:
-				"I'm not a nerd! I have hobbies away from my computer. Bouldering is one of them. I'm an active climber at ",
+			boulderDescPre: 'These are two videos of me in bouldering. I am an active climber at ',
 			boulderGymsLink: 'Urbana Boulders and Boneyard Boulders',
 			boulderDescMid: '. If you are interested in Climbing, find me on ',
 			boulderIgLink: 'Instagram',
@@ -365,20 +364,9 @@ export const t = {
 			previousPhoto: 'Previous cycling photo',
 			nextPhoto: 'Next cycling photo',
 			cyclingLabel: 'On the road',
-			cyclingDescPre:
-				'I also love cycling and have a GIANT Propel ADV SL. If you love ride too, find me on ',
+			cyclingDescPre: 'I have a GIANT Propel ADV SL. If you love ride too, find me on ',
 			cyclingStravaLink: 'Strava',
 			cyclingDescEnd: '!',
-			boulderStats: [
-				{ label: 'Gym', value: 'Urbana Boulders' },
-				{ label: 'Also', value: 'Boneyard' },
-				{ label: 'Style', value: 'Problem solver' },
-			],
-			cyclingStats: [
-				{ label: 'Rig', value: 'GIANT Propel ADV SL' },
-				{ label: 'Terrain', value: 'Road' },
-				{ label: 'Track', value: 'Strava' },
-			],
 		},
 		experience: {
 			sectionNum: '§ 02 / Work',
@@ -668,7 +656,7 @@ export const t = {
 			sectionTitle: '下了键盘',
 			sectionTitleEm: '之后。',
 			boulderTitle: '抱石',
-			boulderDescPre: '别以为我就是个理工宅!电脑之外我也有自己的爱好,抱石是其中之一。平时主要在 ',
+			boulderDescPre: '这是我抱石的两段视频。平时主要在 ',
 			boulderGymsLink: 'Urbana Boulders 和 Boneyard Boulders',
 			boulderDescMid: ' 爬。要是你也玩攀岩,可以在 ',
 			boulderIgLink: 'Instagram',
@@ -677,19 +665,9 @@ export const t = {
 			previousPhoto: '上一张骑行照片',
 			nextPhoto: '下一张骑行照片',
 			cyclingLabel: '上路',
-			cyclingDescPre: '我也爱骑车,有一辆 GIANT Propel ADV SL。你要是也骑,欢迎来 ',
+			cyclingDescPre: '我有一辆 GIANT Propel ADV SL。你要是也骑,欢迎来 ',
 			cyclingStravaLink: 'Strava',
 			cyclingDescEnd: ' 上找我!',
-			boulderStats: [
-				{ label: '主场', value: 'Urbana Boulders' },
-				{ label: '另一处', value: 'Boneyard' },
-				{ label: '风格', value: '解题型' },
-			],
-			cyclingStats: [
-				{ label: '车', value: 'GIANT Propel ADV SL' },
-				{ label: '路况', value: '公路' },
-				{ label: '轨迹', value: 'Strava' },
-			],
 		},
 		experience: {
 			sectionNum: '§ 02 / 经历',
