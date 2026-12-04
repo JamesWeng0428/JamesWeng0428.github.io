@@ -305,7 +305,7 @@ export const t = {
 		},
 		hero: {
 			motto,
-			interestLabel: 'Research interest',
+			interestLabel: 'My dream',
 			portraits: {
 				label: 'Photos of James',
 				badge: 'Pointing at my name badge in a suit',
@@ -317,7 +317,7 @@ export const t = {
 			titleLine2Em: 'writer by habit.',
 			lede: 'I build backend systems and ship reliable software. I also write short essays about growth, responsibility, and the strange business of becoming an adult. Currently open to new roles.',
 			researchQuestion:
-				'I want to understand how older adults make sense of everyday technology and learn to use it on their own.',
+				'I want to help my family live healthier. Then families around the world, especially those less familiar with digital tools.',
 			researchCV: 'Research CV (PDF)',
 			ctaPrimary: 'Get in touch',
 			ctaSecondary: 'See my work',
@@ -622,7 +622,7 @@ export const t = {
 		},
 		hero: {
 			motto,
-			interestLabel: '研究兴趣',
+			interestLabel: '我的愿望',
 			portraits: {
 				label: 'James 的照片',
 				badge: '穿着西装，指着自己的胸牌',
@@ -633,7 +633,8 @@ export const t = {
 			titleLine1: '工程是手艺,',
 			titleLine2Em: '写作是习惯。',
 			lede: '我写后端,做能跑得住的软件;也写点短文,聊聊成长、责任,还有"长大成人"这件有点奇怪的事。目前在找新机会。',
-			researchQuestion: '我想研究老年人怎么理解日常用到的科技产品，又是怎么学会自己使用它们的。',
+			researchQuestion:
+				'我想先帮自己的家人把身体照顾好。以后，我也想帮世界各地的家庭做到这一点，尤其是那些不太熟悉数字工具的家庭。',
 			researchCV: '研究简历（英文 PDF）',
 			ctaPrimary: '联系我',
 			ctaSecondary: '看看我做过什么',
