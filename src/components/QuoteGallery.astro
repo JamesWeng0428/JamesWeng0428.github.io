@@ -1,0 +1,225 @@
+---
+import { t, type Lang } from '../i18n';
+
+interface Props {
+	lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const { quotes, quotesTitle, previousQuote, nextQuote, pauseQuotes, playQuotes } = t[lang].hero;
+// A copy at either end lets the native scroller wrap one slide at a time.
+const slides = [quotes[quotes.length - 1], ...quotes, quotes[0]];
+---
+
+<quote-gallery>
+	<div class="gallery-bar">
+		<h1 id="greeting">{quotesTitle}</h1>
+		<div class="controls">
+			<output aria-live="off">1 / {quotes.length}</output>
+			<button
+				type="button"
+				data-play={playQuotes}
+				data-pause={pauseQuotes}
+				aria-label={pauseQuotes}
+			>
+				<svg viewBox="0 0 16 16" aria-hidden="true">
+					<path class="pause" d="M5.5 3v10M10.5 3v10"></path>
+					<path class="play" d="m5 3 7 5-7 5z"></path>
+				</svg>
+			</button>
+			<button type="button" aria-label={previousQuote}>←</button>
+			<button type="button" aria-label={nextQuote}>→</button>
+		</div>
+	</div>
+	<div class="track" tabindex="0" role="group" aria-labelledby="greeting">
+		{
+			slides.map((quote, i) => (
+				<blockquote lang="en" aria-hidden={i === 0 || i === slides.length - 1 ? 'true' : undefined}>
+					{quote}
+				</blockquote>
+			))
+		}
+	</div>
+</quote-gallery>
+
+<style>
+	quote-gallery {
+		display: block;
+		max-width: 54ch;
+	}
+	.gallery-bar,
+	.controls {
+		display: flex;
+		align-items: center;
+	}
+	.gallery-bar {
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 9px;
+	}
+	.gallery-bar h1 {
+		margin: 0;
+		color: var(--ink-mute);
+		font: 550 14px/1.4 var(--font-body);
+	}
+	.controls {
+		display: none;
+		color: var(--ink-mute);
+	}
+	quote-gallery:defined .controls {
+		display: flex;
+	}
+	output {
+		margin-right: 6px;
+		font: 12px var(--font-mono);
+		white-space: nowrap;
+	}
+	button {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 40px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: inherit;
+		font: 20px/1 var(--font-body);
+		cursor: pointer;
+	}
+	button:hover {
+		color: var(--accent);
+		background: var(--accent-soft);
+	}
+	button svg {
+		width: 14px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+	}
+	.play,
+	[data-paused] .pause {
+		display: none;
+	}
+	[data-paused] .play {
+		display: block;
+	}
+	.track {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 100%;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+	}
+	quote-gallery:defined .track {
+		scrollbar-width: none;
+	}
+	blockquote {
+		margin: 0;
+		padding: 0.06em 0.08em 0.1em;
+		scroll-snap-align: start;
+		scroll-snap-stop: always;
+		color: var(--accent);
+		font: italic 400 clamp(37px, 3.48vw, 53px)/1.08 var(--font-display);
+		letter-spacing: -0.018em;
+		white-space: pre-line;
+		text-wrap: balance;
+	}
+	quote-gallery:not(:defined) blockquote[aria-hidden] {
+		display: none;
+	}
+	@media (max-width: 760px) {
+		blockquote {
+			font-size: clamp(32px, 8.35vw, 45px);
+		}
+	}
+</style>
+
+<script>
+	class QuoteGallery extends HTMLElement {
+		private cleanup = new AbortController();
+		private timer?: number;
+		private settle?: number;
+
+		connectedCallback() {
+			this.cleanup = new AbortController();
+			const { signal } = this.cleanup;
+			const track = this.querySelector<HTMLElement>('.track')!;
+			const counter = this.querySelector('output')!;
+			const [toggle, previous, next] = this.querySelectorAll('button');
+			const count = track.children.length - 2;
+			const motion = matchMedia('(prefers-reduced-motion: reduce)');
+			const hover = matchMedia('(hover: hover)');
+			let playing = !motion.matches;
+			let position = 1;
+
+			const go = (index: number, smooth = false) => {
+				position = index;
+				track.scrollTo({
+					left: index * track.getBoundingClientRect().width,
+					behavior: smooth && !motion.matches ? 'smooth' : 'instant',
+				});
+			};
+			const advance = (step: number) => {
+				if (position === 0) go(count);
+				if (position === count + 1) go(1);
+				go(position + step, true);
+			};
+			const setPlaying = (value: boolean) => {
+				playing = value;
+				toggle.toggleAttribute('data-paused', !value);
+				const label = value ? toggle.dataset.pause! : toggle.dataset.play!;
+				toggle.setAttribute('aria-label', label);
+				toggle.title = label;
+				counter.setAttribute('aria-live', value ? 'off' : 'polite');
+				window.clearInterval(this.timer);
+				if (value) {
+					this.timer = window.setInterval(() => {
+						if (!document.hidden && !(hover.matches && this.matches(':hover'))) advance(1);
+					}, 8000);
+				}
+			};
+			const manualAdvance = (step: number) => {
+				setPlaying(false);
+				advance(step);
+			};
+			toggle.onclick = () => setPlaying(!playing);
+			previous.onclick = () => manualAdvance(-1);
+			next.onclick = () => manualAdvance(1);
+			this.addEventListener(
+				'focusin',
+				(event) => {
+					if ((event.target as HTMLElement).matches(':focus-visible')) setPlaying(false);
+				},
+				{ signal },
+			);
+			track.onpointerdown = () => setPlaying(false);
+			track.addEventListener('wheel', () => setPlaying(false), { passive: true, signal });
+			track.onkeydown = (event) => {
+				if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+					event.preventDefault();
+					manualAdvance(event.key === 'ArrowRight' ? 1 : -1);
+				}
+			};
+			track.onscroll = () => {
+				window.clearTimeout(this.settle);
+				this.settle = window.setTimeout(() => {
+					position = Math.round(track.scrollLeft / track.getBoundingClientRect().width);
+					if (position === 0) go(count);
+					if (position === count + 1) go(1);
+					counter.value = position + ' / ' + count;
+				}, 100);
+			};
+			motion.addEventListener('change', () => setPlaying(!motion.matches), { signal });
+			go(1);
+			setPlaying(playing);
+		}
+
+		disconnectedCallback() {
+			window.clearInterval(this.timer);
+			window.clearTimeout(this.settle);
+			this.cleanup.abort();
+		}
+	}
+	customElements.define('quote-gallery', QuoteGallery);
+</script>

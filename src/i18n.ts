@@ -278,11 +278,12 @@ const resume = {
 	],
 } as const;
 
-const motto = {
-	opening: 'Show up is important.',
-	continuation: "What's more important is to",
-	closing: 'show up consistently',
-};
+const favoriteQuotes = [
+	"Show up is important.\nWhat's more important is to\nshow up consistently",
+	'if there are two paths in front of you, choose the harder one.',
+	'being ready is not a feeling, is a decision.',
+	'Be grateful of what you have and be contributing to the others',
+];
 
 export const t = {
 	en: {
@@ -304,7 +305,12 @@ export const t = {
 			langToggleHref: '/zh/',
 		},
 		hero: {
-			motto,
+			quotes: favoriteQuotes,
+			quotesTitle: 'My favorite quotes',
+			previousQuote: 'Previous quote',
+			nextQuote: 'Next quote',
+			pauseQuotes: 'Pause automatic rotation',
+			playQuotes: 'Start automatic rotation',
 			interestLabel: 'My dream',
 			portraits: {
 				label: 'Photos of James',
@@ -621,7 +627,12 @@ export const t = {
 			langToggleHref: '/',
 		},
 		hero: {
-			motto,
+			quotes: favoriteQuotes,
+			quotesTitle: '我喜欢的句子',
+			previousQuote: '上一句',
+			nextQuote: '下一句',
+			pauseQuotes: '暂停自动轮播',
+			playQuotes: '开始自动轮播',
 			interestLabel: '我的愿望',
 			portraits: {
 				label: 'James 的照片',

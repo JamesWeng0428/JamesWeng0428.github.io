@@ -1,21 +1,18 @@
 ---
 import ArrowLink from './ArrowLink.astro';
+import QuoteGallery from './QuoteGallery.astro';
 import { t, type Lang } from '../i18n';
 
 interface Props {
 	lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
-const { motto, portraits, interestLabel, researchQuestion, researchCV } = t[lang].hero;
+const { portraits, interestLabel, researchQuestion, researchCV } = t[lang].hero;
 ---
 
 <section class="home-width hero" aria-labelledby="greeting">
 	<div class="quote-intro">
-		<h1 class="motto" id="greeting" lang="en">
-			<span class="opening-line">{motto.opening}</span>{' '}{motto.continuation}{' '}<span
-				class="closing-phrase">{motto.closing}</span
-			>
-		</h1>
+		<QuoteGallery {lang} />
 		<div class="interest">
 			<p class="interest-label">{interestLabel}</p>
 			<p class="interest-body">{researchQuestion}</p>
@@ -58,18 +55,6 @@ const { motto, portraits, interestLabel, researchQuestion, researchCV } = t[lang
 	}
 	.quote-intro {
 		min-width: 0;
-	}
-	.motto {
-		color: var(--accent);
-		font: italic 400 clamp(37px, 3.48vw, 53px)/1.08 var(--font-display);
-		letter-spacing: -0.018em;
-	}
-	.opening-line {
-		display: block;
-	}
-	.closing-phrase {
-		display: inline-block;
-		max-width: 100%;
 	}
 	.interest {
 		max-width: 54ch;
@@ -126,9 +111,6 @@ const { motto, portraits, interestLabel, researchQuestion, researchCV } = t[lang
 			grid-template-columns: minmax(0, 1fr);
 			gap: 23px;
 			padding-block: 23px 26px;
-		}
-		.motto {
-			font-size: clamp(32px, 8.35vw, 45px);
 		}
 		.interest {
 			margin-top: 18px;
