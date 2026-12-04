@@ -280,8 +280,8 @@ const resume = {
 
 const favoriteQuotes = [
 	"Show up is important.\nWhat's more important is to\nshow up consistently",
-	'if there are two paths in front of you, choose the harder one.',
-	'being ready is not a feeling, is a decision.',
+	'If there are two paths in front of you, choose the harder one.',
+	'Being ready is not a feeling, is a decision.',
 	'Be grateful of what you have and be contributing to the others',
 ];
 
