@@ -307,10 +307,6 @@ export const t = {
 		hero: {
 			quotes: favoriteQuotes,
 			quotesTitle: 'My favorite quotes',
-			previousQuote: 'Previous quote',
-			nextQuote: 'Next quote',
-			pauseQuotes: 'Pause automatic rotation',
-			playQuotes: 'Start automatic rotation',
 			interestLabel: 'My dream',
 			portraits: {
 				label: 'Photos of James',
@@ -629,10 +625,6 @@ export const t = {
 		hero: {
 			quotes: favoriteQuotes,
 			quotesTitle: '我喜欢的句子',
-			previousQuote: '上一句',
-			nextQuote: '下一句',
-			pauseQuotes: '暂停自动轮播',
-			playQuotes: '开始自动轮播',
 			interestLabel: '我的愿望',
 			portraits: {
 				label: 'James 的照片',
