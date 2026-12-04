@@ -342,18 +342,13 @@ export const t = {
 			sideHobbies: ['Bouldering', 'Cycling', 'Writing'],
 			sideLanguagesK: 'Languages',
 			sideLanguages: ['English', 'Mandarin'],
-			body1Pre: "I'm a student at UIUC studying ",
+			body1Pre: 'A incoming new graduate from UIUC studying ',
 			body1Strong: 'Computer Science + Education',
-			body1Post:
-				". Most of my work lives at the intersection of software, learning, and health — I like building things I couldn't find anywhere else.",
-			body2Pre: 'I grew up planning every detail of my life and slowly learned that ',
-			body2Strong: "you will never feel like you're ready",
-			body2Post:
-				" — you can only start being ready. Most of the best things I've done came from starting before I felt prepared: shipping an iOS app, leading a cross-functional AI team, building a wearable for my brother.",
-			body3Pre:
-				'Away from the keyboard I climb at Urbana Boulders and Boneyard, cycle on a GIANT Propel, and write short essays about ',
-			body3Strong: 'responsibility, readiness, and the gifts of the era we live in',
-			body3Post: '. If any of that resonates, say hello.',
+			body1Post: '. I graduate in two and a half years.',
+			body2Pre:
+				'I am not a nerd. Away from my study session, I love bouldering and I love doing cycling. And my new goal for the next six months is preparing for my ',
+			body2Strong: 'first half Ironman in Rockford',
+			body2Post: '.',
 		},
 		hobbies: {
 			sectionNum: '§ 03 / Hobbies',
@@ -660,18 +655,13 @@ export const t = {
 			sideHobbies: ['抱石', '骑行', '写作'],
 			sideLanguagesK: '语言',
 			sideLanguages: ['英语', '中文'],
-			body1Pre: '我在伊利诺伊大学香槟分校(UIUC)读',
+			body1Pre: '我在 UIUC 读',
 			body1Strong: '计算机科学 + 教育',
-			body1Post:
-				'。我做的事大多落在软件、学习和健康的交叉地带——我喜欢自己动手做那些一直想要、却没人做出来的东西。',
-			body2Pre: '我从小什么都要先规划好,后来才慢慢想明白一件事:',
-			body2Strong: '你永远不会真的觉得自己"准备好了"',
-			body2Post:
-				'——你只能在还没准备好的时候,先动手。回头看,我做过的最值得的事,基本都是这样开始的:发了个 iOS 应用、带了一支跨职能的 AI 小队、给我哥做了个可穿戴设备。',
-			body3Pre:
-				'不在电脑前的时候,我会去 Urbana Boulders 和 Boneyard 抱石,骑一辆 GIANT Propel 上路,也写点短文,聊聊',
-			body3Strong: '责任、准备,以及我们这个时代所赠予之物',
-			body3Post: '。',
+			body1Post: '，马上就要毕业了。本科一共读了两年半。',
+			body2Pre:
+				'我可不是书呆子。不学习的时候，我喜欢抱石，也喜欢骑车。接下来半年的新目标是准备我的',
+			body2Strong: '第一场半程铁人三项',
+			body2Post: '，比赛在 Rockford。',
 		},
 		hobbies: {
 			sectionNum: '§ 03 / 爱好',
