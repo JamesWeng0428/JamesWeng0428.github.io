@@ -205,11 +205,11 @@ const resume = {
 					notes: [{ text: 'GitHub', right: '', href: eudicRepo }],
 					bullets: [
 						{
-							text: 'Built an offline index for EuDic that maps 134,535 Chinese entries to English words and phrases across three bilingual dictionaries.',
+							text: 'Released an offline app for macOS and Windows that detects bilingual MDX formats and builds a Chinese-to-English index for EuDic from a user’s dictionary folder.',
 							right: '',
 						},
 						{
-							text: 'Tested word choice on 106 queries and verified all 246,648 links against the source dictionaries.',
+							text: 'Indexed 154,508 Chinese entries across five dictionaries, verified all 276,459 links to English entries, and passed 106 lookup tests.',
 							right: '',
 						},
 					],
@@ -487,7 +487,14 @@ export const t = {
 					year: 'Dec 2026',
 					url: eudicRepo,
 					desc: 'When I look up 被子, how do I choose between quilt, duvet, and comforter? I built a reverse index for EuDic so I can compare the options and click a word to open it in my English dictionaries.',
-					tags: ['Python', 'Information retrieval', 'MDX'],
+					tags: ['Python', 'Information retrieval', 'MDX format detection'],
+					resources: [
+						{ label: 'Download for macOS and Windows', href: eudicRepo + '/releases/latest' },
+						{
+							label: 'v1.1 test results · 154,508 Chinese entries',
+							href: eudicRepo + '#coverage-and-tests',
+						},
+					],
 				},
 				{
 					id: 'release-impact',
@@ -825,7 +832,11 @@ export const t = {
 					year: '2026 年 12 月',
 					url: eudicRepo,
 					desc: '我想查「被子」用英语怎么说，也想知道什么时候用 quilt、duvet 或 comforter。我给欧路做了个小工具，搜中文就能看到几种说法，点哪个就进哪个英文词条。',
-					tags: ['Python', '信息检索', 'MDX'],
+					tags: ['Python', '信息检索', 'MDX 词库格式识别'],
+					resources: [
+						{ label: '下载 macOS 和 Windows 版', href: eudicRepo + '/releases/latest' },
+						{ label: 'v1.1 实测 · 154,508 个中文入口', href: eudicRepo + '#coverage-and-tests' },
+					],
 				},
 				{
 					id: 'release-impact',
