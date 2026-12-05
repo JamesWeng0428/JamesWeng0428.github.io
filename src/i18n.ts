@@ -5,6 +5,7 @@ export const DEFAULT_LANG: Lang = 'en';
 const derivationPaper = 'https://openreview.net/forum?id=Z1BIcq3OfW';
 const seizurePaper = 'https://doi.org/10.54097/gp3axg67';
 const wristbandUtilityModel = 'https://patents.google.com/patent/DE202023107669U1/en';
+const eudicRepo = 'https://github.com/JamesWeng0428/eudic-reverse-lookup';
 const releaseImpactRepo = 'https://github.com/JamesWeng0428/release-impact-analyzer';
 
 export function homeHref(lang: Lang): string {
@@ -196,6 +197,23 @@ const resume = {
 		{
 			title: 'PROJECTS',
 			items: [
+				{
+					title: 'EuDic Reverse Lookup (Python)',
+					right: 'Dec 2026',
+					subtitle: 'Independent Developer',
+					subtitleRight: '',
+					notes: [{ text: 'GitHub', right: '', href: eudicRepo }],
+					bullets: [
+						{
+							text: 'Built an offline index for EuDic that maps 134,535 Chinese entries to English words and phrases across three bilingual dictionaries.',
+							right: '',
+						},
+						{
+							text: 'Tested word choice on 106 queries and verified all 246,648 links against the source dictionaries.',
+							right: '',
+						},
+					],
+				},
 				{
 					title: 'OhMyTSS (SWIFT)',
 					right: 'Nov 2025 - Present',
@@ -462,6 +480,15 @@ export const t = {
 			github: 'GitHub',
 			connectIQ: 'Garmin Connect IQ',
 			items: [
+				{
+					id: 'eudic-reverse-lookup',
+					title: 'EuDic Reverse Lookup',
+					figureCaption: 'One search, three English words',
+					year: 'Dec 2026',
+					url: eudicRepo,
+					desc: 'When I look up 被子, how do I choose between quilt, duvet, and comforter? I built a reverse index for EuDic so I can compare the options and click a word to open it in my English dictionaries.',
+					tags: ['Python', 'Information retrieval', 'MDX'],
+				},
 				{
 					id: 'release-impact',
 					title: 'Release Impact Analyzer',
@@ -791,6 +818,15 @@ export const t = {
 			github: 'GitHub',
 			connectIQ: 'Garmin Connect IQ',
 			items: [
+				{
+					id: 'eudic-reverse-lookup',
+					title: '欧路词典 · 中文反查',
+					figureCaption: '从「被子」查到三个英文词',
+					year: '2026 年 12 月',
+					url: eudicRepo,
+					desc: '我想查「被子」用英语怎么说，也想知道什么时候用 quilt、duvet 或 comforter。我给欧路做了个小工具，搜中文就能看到几种说法，点哪个就进哪个英文词条。',
+					tags: ['Python', '信息检索', 'MDX'],
+				},
 				{
 					id: 'release-impact',
 					title: 'Release Impact Analyzer',
