@@ -15,17 +15,17 @@ Pushes to `main` auto-deploy via `.github/workflows/deploy.yml`.
 
 ## Where to edit what
 
-| You want to change…           | Open                                           |
-| :---------------------------- | :--------------------------------------------- |
-| A blog post                   | `src/content/blog/<slug>.md`                   |
-| Project list (homepage)       | `src/data/projects.ts`                         |
-| Hobby media + stats           | `src/data/hobbies.ts`                          |
-| Hobby paragraph copy          | `src/components/Hobbies.astro` (inline)        |
-| A homepage section's layout   | `src/components/<Section>.astro`               |
-| Resume page                   | `src/pages/resume.astro` + `public/resume.pdf` |
-| Site title / meta description | `src/consts.ts`                                |
-| Colors, fonts, spacing tokens | `src/styles/global.css`                        |
-| Header nav links              | `src/components/Header.astro`                  |
+| You want to change…           | Open                                    |
+| :---------------------------- | :-------------------------------------- |
+| A blog post                   | `src/content/blog/<slug>.md`            |
+| Project list (homepage)       | `src/data/projects.ts`                  |
+| Hobby media + stats           | `src/data/hobbies.ts`                   |
+| Hobby paragraph copy          | `src/components/Hobbies.astro` (inline) |
+| A homepage section's layout   | `src/components/<Section>.astro`        |
+| Resume PDF                    | `public/resume.pdf`                     |
+| Site title / meta description | `src/consts.ts`                         |
+| Colors, fonts, spacing tokens | `src/styles/global.css`                 |
+| Header nav links              | `src/components/Header.astro`           |
 
 Homepage sections are composed in order from `src/pages/index.astro`: `Hero`, `About`, `Hobbies`, `Experience`, `Projects`, `Writing`, `Contact`. Each one is a component in `src/components/` named after what it is on the page.
 
@@ -37,7 +37,7 @@ src/
 ├── content/blog/    Blog posts as Markdown — schema in src/content.config.ts
 ├── data/            Section content as typed data (projects, hobbies)
 ├── layouts/         BaseLayout (page shell), BlogPost
-├── pages/           File-based routes: /, /blog, /resume, /404
+├── pages/           File-based routes: /, /blog, /404
 ├── styles/          global.css with CSS custom properties for theming
 └── consts.ts        SITE_TITLE, SITE_DESCRIPTION
 public/              Static assets served as-is (images, videos, fonts, PDF)

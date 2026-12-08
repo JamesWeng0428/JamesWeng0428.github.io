@@ -482,9 +482,6 @@ h3 {
 	line-height: 1.04;
 	letter-spacing: -0.035em;
 }
-.work-head .text-link {
-	font-size: 12px;
-}
 .case {
 	display: grid;
 	grid-template-columns: clamp(112px, 9.6vw, 145px) minmax(0, 1fr);

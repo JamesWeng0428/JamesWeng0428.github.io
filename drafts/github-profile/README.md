@@ -6,7 +6,6 @@ I'm a Computer Science + Education student at UIUC. I build backend systems and
 useful software at the intersection of learning, health, and human work.
 
 [Website](https://wengzhiheng.com) ·
-[Resume](https://wengzhiheng.com/resume) ·
 [Writing](https://wengzhiheng.com/blog) ·
 [LinkedIn](https://www.linkedin.com/in/JamesWeng0428)
 

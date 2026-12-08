@@ -1,6 +1,5 @@
 ---
 import { t, type Lang } from '../i18n';
-import ArrowLink from './ArrowLink.astro';
 import WorkFeature from './WorkFeature.astro';
 import WorkList from './WorkList.astro';
 interface Props {
@@ -17,9 +16,7 @@ const remaining = c.items.filter((entry) => entry.id !== featuredId && entry.id 
 
 <section id="experience" class="work-column" aria-labelledby="experience-title">
 	<div class="work-head">
-		<h2 id="experience-title">{c.sectionTitle}</h2><ArrowLink href="/resume/"
-			>{t[lang].nav.resume}</ArrowLink
-		>
+		<h2 id="experience-title">{c.sectionTitle}</h2>
 	</div>
 	{
 		featured && (
