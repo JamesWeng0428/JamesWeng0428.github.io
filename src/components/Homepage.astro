@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import shareImage from '../assets/james-weng.jpg';
 import Hero from './Hero.astro';
 import About from './About.astro';
 import Experience from './Experience.astro';
@@ -19,7 +20,7 @@ const posts = (await getCollection('blog')).sort(
 );
 ---
 
-<BaseLayout {title} {description} {lang} showFooter={false}>
+<BaseLayout {title} {description} {lang} image={shareImage} showFooter={false}>
 	<main id="main-content" class="portfolio">
 		<Hero {lang} />
 		<div class="home-width work-pair" id="work" tabindex="-1">
