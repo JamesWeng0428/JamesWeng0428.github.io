@@ -56,7 +56,6 @@ export const t = {
 			lede: 'I build backend systems and ship reliable software. I also write short essays about growth, responsibility, and the strange business of becoming an adult. Currently open to new roles.',
 			researchQuestion:
 				'I want to help my family live healthier. Then families around the world, especially those less familiar with digital tools.',
-			researchCV: 'Research CV (PDF)',
 			ctaPrimary: 'Get in touch',
 			ctaSecondary: 'See my work',
 			metaBasedInK: 'Based in',
@@ -352,7 +351,6 @@ export const t = {
 				{ k: 'LinkedIn', v: 'in/JamesWeng0428', href: 'https://www.linkedin.com/in/JamesWeng0428' },
 				{ k: 'Instagram', v: '@jamesweng0428', href: 'https://www.instagram.com/jamesweng0428/' },
 				{ k: 'Strava', v: 'James Weng', href: 'https://www.strava.com/athletes/124960807' },
-				{ k: 'Resume', v: 'Download PDF', href: '/resume.pdf' },
 			],
 			footerLoc: 'Urbana, IL',
 		},
@@ -402,7 +400,6 @@ export const t = {
 			lede: '我写后端,做能跑得住的软件;也写点短文,聊聊成长、责任,还有"长大成人"这件有点奇怪的事。目前在找新机会。',
 			researchQuestion:
 				'我想先帮自己的家人把身体照顾好。以后，我也想帮世界各地的家庭做到这一点，尤其是那些不太熟悉数字工具的家庭。',
-			researchCV: '研究简历（英文 PDF）',
 			ctaPrimary: '联系我',
 			ctaSecondary: '看看我做过什么',
 			metaBasedInK: '所在地',
@@ -691,7 +688,6 @@ export const t = {
 				{ k: '领英', v: 'in/JamesWeng0428', href: 'https://www.linkedin.com/in/JamesWeng0428' },
 				{ k: 'Instagram', v: '@jamesweng0428', href: 'https://www.instagram.com/jamesweng0428/' },
 				{ k: 'Strava', v: 'James Weng', href: 'https://www.strava.com/athletes/124960807' },
-				{ k: '简历', v: '下载 PDF', href: '/resume.pdf' },
 			],
 			footerLoc: '美国伊利诺伊州 厄巴纳',
 		},

@@ -22,7 +22,6 @@ Pushes to `main` auto-deploy via `.github/workflows/deploy.yml`.
 | Hobby media + stats           | `src/data/hobbies.ts`                   |
 | Hobby paragraph copy          | `src/components/Hobbies.astro` (inline) |
 | A homepage section's layout   | `src/components/<Section>.astro`        |
-| Resume PDF                    | `public/resume.pdf`                     |
 | Site title / meta description | `src/consts.ts`                         |
 | Colors, fonts, spacing tokens | `src/styles/global.css`                 |
 | Header nav links              | `src/components/Header.astro`           |

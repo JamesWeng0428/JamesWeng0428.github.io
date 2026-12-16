@@ -1,5 +1,4 @@
 ---
-import ArrowLink from './ArrowLink.astro';
 import QuoteGallery from './QuoteGallery.astro';
 import { t, type Lang } from '../i18n';
 
@@ -7,7 +6,7 @@ interface Props {
 	lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
-const { portraits, interestLabel, researchQuestion, researchCV } = t[lang].hero;
+const { portraits, interestLabel, researchQuestion } = t[lang].hero;
 ---
 
 <section class="home-width hero" aria-labelledby="greeting">
@@ -17,7 +16,6 @@ const { portraits, interestLabel, researchQuestion, researchCV } = t[lang].hero;
 			<p class="interest-label">{interestLabel}</p>
 			<p class="interest-body">{researchQuestion}</p>
 		</div>
-		<ArrowLink href="/research-cv.pdf">{researchCV}</ArrowLink>
 	</div>
 	<div class="hero-visual" role="group" aria-label={portraits.label}>
 		<img
@@ -118,9 +116,6 @@ const { portraits, interestLabel, researchQuestion, researchCV } = t[lang].hero;
 		}
 		.interest-body {
 			margin-bottom: 5px;
-		}
-		.quote-intro :global(.text-link) {
-			font-size: 13px;
 		}
 		.hero-visual {
 			aspect-ratio: 1.49;
