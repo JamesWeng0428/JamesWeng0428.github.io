@@ -8,7 +8,8 @@ import Experience from './Experience.astro';
 import Projects from './Projects.astro';
 import Writing from './Writing.astro';
 import Contact from './Contact.astro';
-import { t, type Lang } from '../i18n';
+import StructuredData from './StructuredData.astro';
+import { DEFAULT_LANG, homeHref, t, type Lang } from '../i18n';
 
 interface Props {
 	lang?: Lang;
@@ -21,6 +22,12 @@ const posts = (await getCollection('blog')).sort(
 ---
 
 <BaseLayout {title} {description} {lang} image={shareImage} showFooter={false}>
+	<Fragment slot="head">
+		<link rel="alternate" hreflang="en" href={new URL(homeHref('en'), Astro.site)} />
+		<link rel="alternate" hreflang="zh-CN" href={new URL(homeHref('zh'), Astro.site)} />
+		<link rel="alternate" hreflang="x-default" href={new URL(homeHref(DEFAULT_LANG), Astro.site)} />
+		<StructuredData {lang} image={shareImage} />
+	</Fragment>
 	<main id="main-content" class="portfolio">
 		<Hero {lang} />
 		<div class="home-width work-pair" id="work" tabindex="-1">

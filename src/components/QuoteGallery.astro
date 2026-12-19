@@ -11,7 +11,7 @@ const slides = [quotes[quotes.length - 1], ...quotes, quotes[0]];
 ---
 
 <quote-gallery>
-	<h1 id="greeting">{quotesTitle}</h1>
+	<h2 id="greeting">{quotesTitle}</h2>
 	<div class="track" tabindex="0" role="group" aria-labelledby="greeting">
 		{
 			slides.map((quote, i) => (
@@ -28,7 +28,7 @@ const slides = [quotes[quotes.length - 1], ...quotes, quotes[0]];
 		display: block;
 		max-width: 54ch;
 	}
-	h1 {
+	h2 {
 		margin: 0 0 12px;
 		color: var(--ink-mute);
 		font: 550 14px/1.4 var(--font-body);

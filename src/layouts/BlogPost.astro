@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { fade } from 'astro:transitions';
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import StructuredData from '../components/StructuredData.astro';
 import { t, sectionHref } from '../i18n';
 
 type BlogData = CollectionEntry<'blog'>['data'];
@@ -16,6 +17,7 @@ const { title, description, pubDate, updatedDate, prevPost, nextPost } = Astro.p
 ---
 
 <BaseLayout {title} {description}>
+	<StructuredData slot="head" post={Astro.props} />
 	<div class="reading-progress" id="reading-progress"></div>
 	<main id="main-content" transition:animate={fade({ duration: '0.3s' })}>
 		<article>

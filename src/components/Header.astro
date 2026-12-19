@@ -6,6 +6,7 @@ interface Props {
 	lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
+const BrandTag = Astro.url.pathname === homeHref(lang) ? 'h1' : 'div';
 const c = t[lang].nav;
 const nav = [
 	{ href: sectionHref(lang, 'work'), label: c.work },
@@ -17,7 +18,9 @@ const nav = [
 <a class="skip" href="#main-content">{c.skip}</a>
 <header class="site-nav">
 	<div class="home-width nav-bar">
-		<a class="wordmark" lang="en" href={homeHref(lang)}>{t[lang].site.title}</a>
+		<BrandTag>
+			<a class="wordmark" lang="en" href={homeHref(lang)}>{t[lang].site.person.name}</a>
+		</BrandTag>
 		<nav class="desk-links">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
 		<div class="utility">
 			<a
@@ -60,6 +63,7 @@ const nav = [
 		min-height: 72px;
 	}
 	.wordmark {
+		display: block;
 		font: italic 34px/1 var(--font-display);
 		letter-spacing: -0.045em;
 		white-space: nowrap;

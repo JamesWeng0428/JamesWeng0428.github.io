@@ -1,0 +1,61 @@
+---
+import type { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { DEFAULT_LANG, homeHref, t, type Lang } from '../i18n';
+
+type Props = { lang: Lang; image: ImageMetadata } | { post: CollectionEntry<'blog'>['data'] };
+
+const props = Astro.props;
+const lang = 'lang' in props ? props.lang : DEFAULT_LANG;
+const { person, title } = t[lang].site;
+const home = new URL(homeHref(DEFAULT_LANG), Astro.site).href;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const website = { '@id': `${home}#website` };
+const author = {
+	'@type': 'Person',
+	'@id': `${home}#person`,
+	name: person.name,
+	alternateName: person.alternateName,
+	url: home,
+	sameAs: [person.github, person.linkedin],
+};
+
+const graph = [];
+if ('post' in props) {
+	const { title, description, pubDate, updatedDate } = props.post;
+	graph.push({
+		'@type': 'BlogPosting',
+		'@id': `${url}#article`,
+		url,
+		mainEntityOfPage: url,
+		isPartOf: website,
+		headline: title,
+		description: description || undefined,
+		inLanguage: 'en',
+		datePublished: pubDate.toISOString(),
+		dateModified: updatedDate?.toISOString(),
+		author,
+	});
+} else {
+	// The site name belongs on the domain root. Both profiles refer to the same site and person.
+	if (url === home) {
+		graph.push({ '@type': 'WebSite', ...website, url: home, name: title });
+	}
+	graph.push({
+		'@type': 'ProfilePage',
+		'@id': `${url}#profile`,
+		url,
+		isPartOf: website,
+		inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+		mainEntity: { ...author, image: new URL(props.image.src, Astro.site).href },
+	});
+}
+
+// A literal closing script tag in an article title must stay inside the JSON.
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+	/</g,
+	'\\u003c',
+);
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

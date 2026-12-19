@@ -2,6 +2,13 @@ export type Lang = 'en' | 'zh';
 
 export const DEFAULT_LANG: Lang = 'en';
 
+const person = {
+	name: 'James Weng',
+	alternateName: 'Zhiheng Weng',
+	github: 'https://github.com/JamesWeng0428',
+	linkedin: 'https://www.linkedin.com/in/JamesWeng0428',
+} as const;
+
 const derivationPaper = 'https://openreview.net/forum?id=Z1BIcq3OfW';
 const seizurePaper = 'https://doi.org/10.54097/gp3axg67';
 const wristbandUtilityModel = 'https://patents.google.com/patent/DE202023107669U1/en';
@@ -347,8 +354,8 @@ export const t = {
 			sectionTitleEm: 'talk.',
 			items: [
 				{ k: 'Email', v: 'Wengzhiheng1@outlook.com', href: 'mailto:Wengzhiheng1@outlook.com' },
-				{ k: 'GitHub', v: 'JamesWeng0428', href: 'https://github.com/JamesWeng0428' },
-				{ k: 'LinkedIn', v: 'in/JamesWeng0428', href: 'https://www.linkedin.com/in/JamesWeng0428' },
+				{ k: 'GitHub', v: 'JamesWeng0428', href: person.github },
+				{ k: 'LinkedIn', v: 'in/JamesWeng0428', href: person.linkedin },
 				{ k: 'Instagram', v: '@jamesweng0428', href: 'https://www.instagram.com/jamesweng0428/' },
 				{ k: 'Strava', v: 'James Weng', href: 'https://www.strava.com/athletes/124960807' },
 			],
@@ -364,6 +371,7 @@ export const t = {
 			rights: 'All rights reserved.',
 		},
 		site: {
+			person,
 			title: 'James Weng',
 			description: 'Personal website and blog.',
 		},
@@ -684,8 +692,8 @@ export const t = {
 			sectionTitleEm: '聊聊。',
 			items: [
 				{ k: '邮箱', v: 'Wengzhiheng1@outlook.com', href: 'mailto:Wengzhiheng1@outlook.com' },
-				{ k: 'GitHub', v: 'JamesWeng0428', href: 'https://github.com/JamesWeng0428' },
-				{ k: '领英', v: 'in/JamesWeng0428', href: 'https://www.linkedin.com/in/JamesWeng0428' },
+				{ k: 'GitHub', v: 'JamesWeng0428', href: person.github },
+				{ k: '领英', v: 'in/JamesWeng0428', href: person.linkedin },
 				{ k: 'Instagram', v: '@jamesweng0428', href: 'https://www.instagram.com/jamesweng0428/' },
 				{ k: 'Strava', v: 'James Weng', href: 'https://www.strava.com/athletes/124960807' },
 			],
@@ -701,6 +709,7 @@ export const t = {
 			rights: '版权所有。',
 		},
 		site: {
+			person,
 			title: 'James Weng',
 			description: '个人网站与博客。',
 		},

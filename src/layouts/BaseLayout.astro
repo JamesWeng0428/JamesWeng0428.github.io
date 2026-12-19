@@ -21,6 +21,7 @@ const htmlLang = lang === 'zh' ? 'zh-CN' : 'en';
 <html lang={htmlLang}>
 	<head>
 		<BaseHead title={title} description={description} image={image} lang={lang} />
+		<slot name="head" />
 	</head>
 	<body>
 		<Header lang={lang} />
